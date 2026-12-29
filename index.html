@@ -642,6 +642,12 @@
                     </svg>
                     <span id="btn-ble-print-label">Cetak via Bluetooth (ESC/POS)</span>
                 </button>
+                <button type="button" onclick="testPrintViaRawBT()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Uji Cetak via RawBT (ESC/POS)
+                </button>
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" onclick="downloadReceiptAsPNG()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1797,6 +1803,41 @@
             } finally {
                 if (btn) btn.disabled = false;
                 updateBleStatusUI();
+            }
+        }
+
+        // Kirim byte ESC/POS ke aplikasi RawBT via URL Scheme Base64
+        function printViaRawBT(escPosBytes) {
+            // 1. Ubah Uint8Array (byte ESC/POS) menjadi string Base64
+            let binary = '';
+            const bytes = new Uint8Array(escPosBytes);
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            const base64Data = window.btoa(binary);
+
+            // 2. Kirim ke aplikasi RawBT via Android Intent / URL Scheme
+            window.location.href = `rawbt:base64,${base64Data}`;
+        }
+
+        // Handler tombol uji cetak khusus aplikasi RawBT (tanpa printer fisik)
+        function testPrintViaRawBT() {
+            const nota = state.activeReceipt;
+            if (!nota) {
+                showToast('Tidak ada nota aktif untuk diuji cetak.', 'error');
+                return;
+            }
+
+            try {
+                const printedAt = getCurrentPrintTimestamp();
+                updatePrintedTimestampUI(printedAt);
+
+                const escposBytes = encodeReceiptEscPos(nota, printedAt);
+                showToast('Mengirim data ESC/POS ke aplikasi RawBT...', 'info');
+                printViaRawBT(escposBytes);
+            } catch (err) {
+                console.error('Gagal kirim ke RawBT:', err);
+                showToast(err?.message || 'Gagal mengirim perintah ESC/POS ke RawBT.', 'error');
             }
         }
 
