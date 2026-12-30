@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NotaTunai POS — Sistem Nota & Cetak Thermal 58mm</title>
+    <title>NotaTunai POS — Sistem Nota & Cetak Thermal 80mm</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Roboto Mono untuk struk thermal 58mm -->
+    <!-- Google Fonts: Inter & Roboto Mono untuk struk thermal 80mm -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -56,17 +56,16 @@
             background: #cbd5e1;
             border-radius: 9999px;
         }
-
-        /* Styling khusus Kertas Struk Thermal 58mm pada layar */
+        /* Styling khusus Kertas Struk Thermal 80mm pada layar */
         .receipt-paper {
-            width: 58mm;
+            width: 80mm;
             max-width: 100%;
             background-color: #ffffff;
             color: #000000;
             font-family: 'Roboto Mono', monospace;
-            font-size: 9.8px;
-            line-height: 1.3;
-            padding: 4mm 2.5mm;
+            font-size: 9px;
+            line-height: 1.32;
+            padding: 4mm 3mm;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
             margin: 0 auto;
             box-sizing: border-box;
@@ -81,7 +80,8 @@
 
         /* Efek gerigi kertas struk di bagian atas dan bawah (hanya tampilan layar) */
         .receipt-edge-top, .receipt-edge-bottom {
-            width: 58mm;
+            width: 80mm;
+            max-width: 100%;
             height: 6px;
             margin: 0 auto;
             background-size: 10px 6px;
@@ -93,15 +93,15 @@
             background-image: radial-gradient(circle at 5px 6px, transparent 4px, #ffffff 4.5px);
         }
 
-        /* ATURAN CETAK THERMAL 58MM (Sangat Krusial untuk Android RawBT / Bluetooth Bridge) */
+        /* ATURAN CETAK THERMAL 80MM (Android RawBT / Bluetooth Bridge) */
         @media print {
             @page {
-                size: 58mm auto;
+                size: 80mm auto;
                 margin: 0mm;
             }
 
             html, body {
-                width: 58mm !important;
+                width: 80mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #ffffff !important;
@@ -123,15 +123,17 @@
                 padding: 0 !important;
                 margin: 0 !important;
                 overflow: visible !important;
-                width: 58mm !important;
+                width: 80mm !important;
+                height: auto !important;
             }
 
             #receipt-modal-card {
                 box-shadow: none !important;
                 border: none !important;
                 border-radius: 0 !important;
-                max-width: 58mm !important;
-                width: 58mm !important;
+                max-width: 80mm !important;
+                max-height: none !important;
+                width: 80mm !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 background: #ffffff !important;
@@ -146,13 +148,13 @@
             }
 
             #printable-receipt {
-                width: 58mm !important;
-                max-width: 58mm !important;
+                width: 80mm !important;
+                max-width: 80mm !important;
                 margin: 0 !important;
-                padding: 2mm 1.5mm 6mm 1.5mm !important;
+                padding: 2mm 2.5mm 6mm 2.5mm !important;
                 box-shadow: none !important;
-                font-size: 9.5px !important;
-                line-height: 1.25 !important;
+                font-size: 9px !important;
+                line-height: 1.28 !important;
                 color: #000000 !important;
                 background: #ffffff !important;
             }
@@ -179,7 +181,7 @@
                     </div>
                     <div class="min-w-0">
                         <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight truncate">NotaTunai POS</h1>
-                        <p class="text-xs text-slate-500 truncate">Thermal 58mm • Siap Cetak Bluetooth</p>
+                        <p class="text-xs text-slate-500 truncate">Thermal 80mm • Siap Cetak Bluetooth</p>
                     </div>
                 </div>
 
@@ -386,7 +388,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
                         <div>
                             <h2 class="font-bold text-slate-900 text-base sm:text-lg">Riwayat Nota Penjualan</h2>
-                            <p class="text-xs text-slate-500">Klik nota untuk membuka pratinjau cetak thermal 58mm atau unduh gambar PNG.</p>
+                            <p class="text-xs text-slate-500">Klik nota untuk membuka pratinjau cetak thermal 80mm atau unduh gambar PNG.</p>
                         </div>
                         <div class="relative w-full sm:w-64">
                             <input type="text" id="history-search" oninput="renderHistoryList()" placeholder="Cari nomor nota / toko..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-xs sm:text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
@@ -598,15 +600,15 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- MODAL PRATINJAU STRUK THERMAL 58MM & AKSI CETAK / UNDUH PNG  -->
+    <!-- MODAL PRATINJAU STRUK THERMAL 80MM & AKSI CETAK / UNDUH PNG  -->
     <!-- ============================================================ -->
-    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-        <div id="receipt-modal-card" class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5 overflow-hidden">
+        <div id="receipt-modal-card" style="max-height: 92vh; max-height: 92dvh;" class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
             
             <!-- Modal Header (Disembunyikan saat Print) -->
-            <div class="no-print px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div class="no-print shrink-0 px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                    <h3 class="font-bold text-slate-900 text-sm">Pratinjau Struk Thermal 58mm</h3>
+                    <h3 class="font-bold text-slate-900 text-sm">Pratinjau Struk Thermal 80mm</h3>
                     <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                         <span id="ble-status-badge" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
                             <span id="ble-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
@@ -623,7 +625,7 @@
             </div>
 
             <!-- Area Scroll Pratinjau Kertas Struk -->
-            <div id="receipt-scroll-area" class="p-4 sm:p-6 bg-slate-200/80 overflow-y-auto flex-1">
+            <div id="receipt-scroll-area" class="p-3 sm:p-6 bg-slate-200/80 overflow-y-auto overflow-x-auto flex-1 min-h-0">
                 <div class="receipt-edge-top"></div>
                 
                 <!-- AREA YANG DICETAK / CAPTURE -->
@@ -635,22 +637,22 @@
             </div>
 
             <!-- Modal Footer Action Buttons (Disembunyikan saat Print) -->
-            <div class="no-print p-3.5 bg-white border-t border-slate-200 space-y-2">
-                <button type="button" id="btn-ble-print" onclick="printViaWebBluetooth()" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="no-print shrink-0 p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-white border-t border-slate-200 space-y-2 relative z-10">
+                <button type="button" id="btn-ble-print" onclick="printViaWebBluetooth()" class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
                     </svg>
                     <span id="btn-ble-print-label">Cetak via Bluetooth (ESC/POS)</span>
                 </button>
-                <button type="button" onclick="testPrintViaRawBT()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button type="button" id="btn-rawbt-print" onclick="testPrintViaRawBT()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
-                    Uji Cetak via RawBT (ESC/POS)
+                    <span>Uji Cetak via RawBT (ESC/POS)</span>
                 </button>
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" onclick="downloadReceiptAsPNG()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                         </svg>
                         Unduh Gambar (.PNG)
@@ -669,7 +671,7 @@
     <!-- ============================================================ -->
     <script>
         // ==========================================
-        // 1. DEFAULT DATA DUMMY & KONFIGURASI AWAL
+        // 1. KONFIGURASI PENYIMPANAN & DATA DEMO AWAL
         // ==========================================
         const STORAGE_KEYS = {
             SETTINGS: 'notatunai_settings_v1',
@@ -687,48 +689,49 @@
         };
 
         const DEFAULT_PRODUCTS = [
-            { id: 'p1', name: 'Ajinomoto 5Rb 90 gr Rp', price: 4450, isiCar: 120, isiBox: 20 },
-            { id: 'p2', name: 'Masako Sapi 230g E', price: 8400, isiCar: 48, isiBox: 12 },
-            { id: 'p3', name: 'Sajiku Tepung Bumbu 80g', price: 2200, isiCar: 60, isiBox: 12 },
-            { id: 'p4', name: 'Saori Saus Tiram 133ml', price: 9500, isiCar: 24, isiBox: 6 }
+            { id: 'p_1', name: 'Ajinomoto 5Rb 90 gr Rp', price: 4450, isiBox: 0, isiCar: 120 },
+            { id: 'p_2', name: 'Masako Sapi 230g E', price: 8400, isiBox: 0, isiCar: 48 },
+            { id: 'p_3', name: 'Sajiku Tp Bumbu 210g', price: 5540, isiBox: 0, isiCar: 40 },
+            { id: 'p_4', name: 'Masako Sp 500 8.5g M', price: 379, isiBox: 24, isiCar: 288 }
         ];
 
         const DEFAULT_STORES = [
-            { id: 's1', code: '100393134', name: 'Bakso LELEK ASTRID', address: 'asrama tribrata' },
-            { id: 's2', code: '100393215', name: 'Warung Sembako BERKAH', address: 'Jl. Hangtuah No. 45, Duri' }
+            { id: 's_1', code: '100393134', name: 'Bakso LELEK ASTRID', address: 'asrama tribrata' },
+            { id: 's_2', code: '100482910', name: 'Toko Sumber Rezeki', address: 'Jl. Sudirman No. 45' },
+            { id: 's_3', code: 'A-M-M-L-4', name: 'UNIANG RISA', address: 'Jl. Garuda, Ujung Batu' }
         ];
 
-        // Contoh nota persis seperti foto untuk langsung diuji cetak saat demo
         const DEFAULT_INVOICES = [
             {
-                id: 'inv_sample_1',
-                npwp: '01.070.802.2-056.000',
+                id: 'inv_demo_1',
                 invoiceNo: '019/ORD/DURI/DA7/20261126/003829',
+                dateDisplay: '26/11/2026',
+                npwp: '01.070.802.2-056.000',
+                storeId: 's_1',
                 storeCode: '100393134',
                 storeName: 'Bakso LELEK ASTRID',
                 storeAddress: 'asrama tribrata',
-                dateDisplay: '26/11/2026',
                 salesman: 'DURI',
                 items: [
                     {
-                        productId: 'p1',
+                        productId: 'p_1',
                         name: 'Ajinomoto 5Rb 90 gr Rp',
-                        unitPrice: 4450,
                         qty: 1,
                         unit: 'CAR',
-                        multiplier: 120,
+                        isi: 120,
+                        unitPrice: 4450,
                         bruto: 534000,
                         discountPercent: 0,
                         discountAmount: 0,
                         netto: 534000
                     },
                     {
-                        productId: 'p2',
+                        productId: 'p_2',
                         name: 'Masako Sapi 230g E',
-                        unitPrice: 8400,
                         qty: 1,
                         unit: 'CAR',
-                        multiplier: 48,
+                        isi: 48,
+                        unitPrice: 8400,
                         bruto: 403200,
                         discountPercent: 0,
                         discountAmount: 0,
@@ -738,15 +741,13 @@
                 totalBruto: 937200,
                 totalDiscount: 0,
                 totalNetto: 937200,
-                rounding: 0,
                 grandTotal: 937200,
                 terbilang: 'sembilan ratus tiga puluh tujuh ribu dua ratus rupiah'
             }
         ];
 
-        // State Aplikasi
-        let state = {
-            settings: {},
+        const state = {
+            settings: { ...DEFAULT_SETTINGS },
             products: [],
             stores: [],
             invoices: [],
@@ -755,60 +756,38 @@
         };
 
         // ==========================================
-        // 2. HELPER FUNCTIONS (FORMATTER & TERBILANG)
+        // 2. HELPER STORAGE & DATA
         // ==========================================
-
-        // Format angka dengan pemisah ribuan koma (4,450 | 534,000 | 937,200)
-        function formatCommaNumber(num) {
-            const n = Math.round(Number(num) || 0);
-            return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        }
-
-        // Format khusus diskon di struk: '00' jika 0, atau angka ber-koma jika > 0
-        function formatReceiptDiscount(num) {
-            const n = Math.round(Number(num) || 0);
-            return n === 0 ? '00' : formatCommaNumber(n);
-        }
-
-        // Format 2 digit untuk Qty (misal 1 -> '01', 12 -> '12')
-        function formatTwoDigits(num) {
-            const n = parseInt(num, 10) || 0;
-            return n < 10 ? '0' + n : String(n);
-        }
-
-        // Tanggal hari ini format YYYYMMDD dan DD/MM/YYYY
-        function getTodayFormatted() {
-            const now = new Date();
-            const yyyy = now.getFullYear();
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-            return {
-                yyyymmdd: `${yyyy}${mm}${dd}`,
-                ddmmyyyy: `${dd}/${mm}/${yyyy}`
-            };
-        }
-
-        // Format tanggal & jam cetak (DD/MM/YYYY HH:mm:ss)
-        function getCurrentPrintTimestamp() {
-            const now = new Date();
-            const dd = String(now.getDate()).padStart(2, '0');
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const yyyy = now.getFullYear();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const min = String(now.getMinutes()).padStart(2, '0');
-            const ss = String(now.getSeconds()).padStart(2, '0');
-            return `${dd}/${mm}/${yyyy} ${hh}:${min}:${ss}`;
-        }
-
-        // Perbarui teks waktu cetak pada pratinjau struk
-        function updatePrintedTimestampUI(timestamp) {
-            const el = document.getElementById('receipt-printed-at');
-            if (el) {
-                el.textContent = `Printed : ${timestamp}`;
+        function loadStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return JSON.parse(JSON.stringify(fallback));
+                const parsed = JSON.parse(raw);
+                return parsed ?? JSON.parse(JSON.stringify(fallback));
+            } catch (_) {
+                return JSON.parse(JSON.stringify(fallback));
             }
         }
 
-        // Escape karakter HTML untuk keamanan rendering teks dinamis
+        function saveStorage(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (err) {
+                console.error('Gagal menyimpan ke localStorage:', err);
+                showToast('Gagal menyimpan data ke penyimpanan browser.', 'error');
+            }
+        }
+
+        function loadAllData() {
+            state.settings = { ...DEFAULT_SETTINGS, ...loadStorage(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS) };
+            state.products = loadStorage(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
+            state.stores = loadStorage(STORAGE_KEYS.STORES, DEFAULT_STORES);
+            state.invoices = loadStorage(STORAGE_KEYS.INVOICES, DEFAULT_INVOICES);
+        }
+
+        // ==========================================
+        // 3. HELPER FORMAT, TANGGAL & TERBILANG
+        // ==========================================
         function escapeHtml(value) {
             return String(value ?? '')
                 .replace(/&/g, '&amp;')
@@ -818,8 +797,75 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // Generator Nomor Nota Otomatis
-        function generateInvoiceNumber(salesmanOverride) {
+        function formatCommaNumber(num) {
+            const rounded = Math.round(Number(num) || 0);
+            return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function formatTwoDigits(num) {
+            return String(parseInt(num, 10) || 0).padStart(2, '0');
+        }
+
+        function formatReceiptDiscount(amount) {
+            const rounded = Math.round(Number(amount) || 0);
+            return rounded === 0 ? '00' : formatCommaNumber(rounded);
+        }
+
+        function getTodayFormatted() {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = String(now.getFullYear());
+            return {
+                dd,
+                mm,
+                yyyy,
+                yyyymmdd: `${yyyy}${mm}${dd}`,
+                display: `${dd}/${mm}/${yyyy}`
+            };
+        }
+
+        function getCurrentPrintTimestamp() {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = String(now.getFullYear());
+            const hh = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            const sec = String(now.getSeconds()).padStart(2, '0');
+            return `${dd}/${mm}/${yyyy} ${hh}:${min}:${sec}`;
+        }
+
+        function updatePrintedTimestampUI(printedAt) {
+            const el = document.getElementById('receipt-printed-at');
+            if (el) {
+                el.textContent = `Printed : ${printedAt || getCurrentPrintTimestamp()}`;
+            }
+        }
+
+        function terbilangRecursive(n) {
+            const angka = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+            const val = Math.floor(Math.abs(n));
+            if (val < 12) return angka[val];
+            if (val < 20) return `${terbilangRecursive(val - 10)} belas`;
+            if (val < 100) return `${terbilangRecursive(Math.floor(val / 10))} puluh${val % 10 ? ' ' + terbilangRecursive(val % 10) : ''}`;
+            if (val < 200) return `seratus${val % 100 ? ' ' + terbilangRecursive(val % 100) : ''}`;
+            if (val < 1000) return `${terbilangRecursive(Math.floor(val / 100))} ratus${val % 100 ? ' ' + terbilangRecursive(val % 100) : ''}`;
+            if (val < 2000) return `seribu${val % 1000 ? ' ' + terbilangRecursive(val % 1000) : ''}`;
+            if (val < 1000000) return `${terbilangRecursive(Math.floor(val / 1000))} ribu${val % 1000 ? ' ' + terbilangRecursive(val % 1000) : ''}`;
+            if (val < 1000000000) return `${terbilangRecursive(Math.floor(val / 1000000))} juta${val % 1000000 ? ' ' + terbilangRecursive(val % 1000000) : ''}`;
+            if (val < 1000000000000) return `${terbilangRecursive(Math.floor(val / 1000000000))} miliar${val % 1000000000 ? ' ' + terbilangRecursive(val % 1000000000) : ''}`;
+            return `${terbilangRecursive(Math.floor(val / 1000000000000))} triliun${val % 1000000000000 ? ' ' + terbilangRecursive(val % 1000000000000) : ''}`;
+        }
+
+        function terbilang(n) {
+            const rounded = Math.round(Number(n) || 0);
+            if (rounded === 0) return 'nol rupiah';
+            const sign = rounded < 0 ? 'minus ' : '';
+            return `${sign}${terbilangRecursive(rounded).replace(/\s+/g, ' ').trim()} rupiah`;
+        }
+
+        function generateInvoiceNo(salesmanOverride) {
             const { yyyymmdd } = getTodayFormatted();
             const prefix = (state.settings.prefix || '019/ORD').trim();
             const sales = (salesmanOverride || state.settings.defaultSalesman || 'DURI').trim().toUpperCase();
@@ -828,67 +874,8 @@
             return `${prefix}/${sales}/${area}/${yyyymmdd}/${seq}`;
         }
 
-        // Konversi angka ke kata Bahasa Indonesia (Terbilang)
-        function convertTerbilang(n) {
-            const num = Math.floor(Math.abs(n));
-            const satuan = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
-            if (num < 12) return satuan[num];
-            if (num < 20) return `${convertTerbilang(num - 10)} belas`;
-            if (num < 100) return `${convertTerbilang(Math.floor(num / 10))} puluh ${convertTerbilang(num % 10)}`;
-            if (num < 200) return `seratus ${convertTerbilang(num - 100)}`;
-            if (num < 1000) return `${convertTerbilang(Math.floor(num / 100))} ratus ${convertTerbilang(num % 100)}`;
-            if (num < 2000) return `seribu ${convertTerbilang(num - 1000)}`;
-            if (num < 1000000) return `${convertTerbilang(Math.floor(num / 1000))} ribu ${convertTerbilang(num % 1000)}`;
-            if (num < 1000000000) return `${convertTerbilang(Math.floor(num / 1000000))} juta ${convertTerbilang(num % 1000000)}`;
-            if (num < 1000000000000) return `${convertTerbilang(Math.floor(num / 1000000000))} miliar ${convertTerbilang(num % 1000000000)}`;
-            if (num < 1000000000000000) return `${convertTerbilang(Math.floor(num / 1000000000000))} triliun ${convertTerbilang(num % 1000000000000)}`;
-            return '';
-        }
-
-        function numberToTerbilang(num) {
-            const n = Math.round(Number(num) || 0);
-            if (n <= 0) return 'nol rupiah';
-            const words = convertTerbilang(n).replace(/\s+/g, ' ').trim();
-            return `${words} rupiah`;
-        }
-
         // ==========================================
-        // 3. PENYIMPANAN LOCALSTORAGE
-        // ==========================================
-        function cloneData(data) {
-            return JSON.parse(JSON.stringify(data));
-        }
-
-        function loadStorage(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                if (!raw) return cloneData(fallback);
-                const parsed = JSON.parse(raw);
-                return parsed ?? cloneData(fallback);
-            } catch (err) {
-                console.warn(`Gagal membaca localStorage (${key}):`, err);
-                return cloneData(fallback);
-            }
-        }
-
-        function saveStorage(key, data) {
-            try {
-                localStorage.setItem(key, JSON.stringify(data));
-            } catch (err) {
-                console.error(`Gagal menyimpan localStorage (${key}):`, err);
-                showToast('Gagal menyimpan data ke penyimpanan browser.', 'error');
-            }
-        }
-
-        function loadAllData() {
-            state.settings = { ...cloneData(DEFAULT_SETTINGS), ...loadStorage(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS) };
-            state.products = loadStorage(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
-            state.stores = loadStorage(STORAGE_KEYS.STORES, DEFAULT_STORES);
-            state.invoices = loadStorage(STORAGE_KEYS.INVOICES, DEFAULT_INVOICES);
-        }
-
-        // ==========================================
-        // 4. NOTIFIKASI TOAST & NAVIGASI TAB
+        // 4. NOTIFIKASI TOAST (PENGGANTI alert())
         // ==========================================
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
@@ -897,35 +884,32 @@
             const colors = {
                 success: 'bg-emerald-600 text-white border-emerald-700',
                 error: 'bg-rose-600 text-white border-rose-700',
-                info: 'bg-slate-800 text-white border-slate-900'
+                info: 'bg-slate-900 text-white border-slate-700'
             };
 
             const toast = document.createElement('div');
-            toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all duration-200 opacity-0 translate-y-[-8px] ${colors[type] || colors.info}`;
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-[-6px] ${colors[type] || colors.info}`;
             toast.textContent = message;
-            container.appendChild(toast);
 
+            container.appendChild(toast);
             requestAnimationFrame(() => {
-                toast.classList.remove('opacity-0', 'translate-y-[-8px]');
+                toast.classList.remove('opacity-0', 'translate-y-[-6px]');
             });
 
             setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-[-8px]');
-                setTimeout(() => toast.remove(), 220);
-            }, 3000);
+                toast.classList.add('opacity-0', 'translate-y-[-6px]');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
         }
 
+        // ==========================================
+        // 5. NAVIGASI TAB & SUB-TAB
+        // ==========================================
         function switchTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(section => {
-                section.classList.add('hidden');
+                section.classList.toggle('hidden', section.id !== `tab-${tabName}`);
             });
 
-            const activeSection = document.getElementById(`tab-${tabName}`);
-            if (activeSection) {
-                activeSection.classList.remove('hidden');
-            }
-
-            // Sinkronisasi tombol navigasi desktop
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const isActive = btn.dataset.nav === tabName;
                 btn.className = isActive
@@ -933,7 +917,6 @@
                     : 'nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all';
             });
 
-            // Sinkronisasi tombol navigasi mobile
             document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
                 const isActive = btn.dataset.nav === tabName;
                 btn.className = isActive
@@ -941,17 +924,13 @@
                     : 'nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-slate-500 font-medium';
             });
 
-            // Render konten tab terkait
-            if (tabName === 'riwayat') {
-                renderHistoryList();
-            } else if (tabName === 'master') {
+            if (tabName === 'riwayat') renderHistoryList();
+            if (tabName === 'master') {
                 renderMasterProducts();
                 renderMasterStores();
-            } else if (tabName === 'pengaturan') {
-                populateSettingsForm();
-            } else if (tabName === 'transaksi') {
-                updateNextInvoicePreview();
             }
+            if (tabName === 'pengaturan') populateSettingsForm();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function switchMasterSubTab(subTab) {
@@ -961,33 +940,37 @@
 
             const btnBarang = document.getElementById('subtab-btn-barang');
             const btnToko = document.getElementById('subtab-btn-toko');
-            if (btnBarang && btnToko) {
+            if (btnBarang) {
                 btnBarang.className = isBarang
                     ? 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white transition-all'
                     : 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            }
+            if (btnToko) {
                 btnToko.className = !isBarang
                     ? 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white transition-all'
                     : 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
             }
-
-            if (isBarang) {
-                renderMasterProducts();
-            } else {
-                renderMasterStores();
-            }
         }
 
         // ==========================================
-        // 5. FORM TRANSAKSI & KONVERSI SATUAN
+        // 6. FORM TRANSAKSI, KONVERSI SATUAN & KERANJANG
         // ==========================================
+        function getAvailableUnits(product) {
+            const units = [];
+            if (product?.isiCar > 0) units.push({ unit: 'CAR', isi: product.isiCar });
+            if (product?.isiBox > 0) units.push({ unit: 'BOX', isi: product.isiBox });
+            units.push({ unit: 'PCS', isi: 1 });
+            return units;
+        }
+
         function refreshTransactionFormOptions() {
             const storeSelect = document.getElementById('tx-store-select');
-            const prodSelect = document.getElementById('tx-product-select');
+            const productSelect = document.getElementById('tx-product-select');
             const salesInput = document.getElementById('tx-salesman-input');
             const dateBadge = document.getElementById('preview-date-badge');
 
             if (dateBadge) {
-                dateBadge.textContent = getTodayFormatted().ddmmyyyy;
+                dateBadge.textContent = getTodayFormatted().display;
             }
 
             if (salesInput && !salesInput.value.trim()) {
@@ -995,28 +978,28 @@
             }
 
             if (storeSelect) {
-                const prevStoreId = storeSelect.value;
+                const prevStore = storeSelect.value;
                 storeSelect.innerHTML = state.stores.map(s =>
                     `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`
                 ).join('');
-                if (prevStoreId && state.stores.some(s => s.id === prevStoreId)) {
-                    storeSelect.value = prevStoreId;
+                if (prevStore && state.stores.some(s => s.id === prevStore)) {
+                    storeSelect.value = prevStore;
                 }
             }
 
-            if (prodSelect) {
-                const prevProdId = prodSelect.value;
-                prodSelect.innerHTML = state.products.map(p =>
+            if (productSelect) {
+                const prevProd = productSelect.value;
+                productSelect.innerHTML = state.products.map(p =>
                     `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`
                 ).join('');
-                if (prevProdId && state.products.some(p => p.id === prevProdId)) {
-                    prodSelect.value = prevProdId;
+                if (prevProd && state.products.some(p => p.id === prevProd)) {
+                    productSelect.value = prevProd;
                 }
             }
 
             handleStoreChange();
-            updateSalesmanBadge();
             handleProductSelectChange();
+            updateSalesmanBadge();
         }
 
         function handleStoreChange() {
@@ -1031,19 +1014,20 @@
         }
 
         function updateSalesmanBadge() {
-            const salesVal = (document.getElementById('tx-salesman-input')?.value || state.settings.defaultSalesman || 'DURI').trim().toUpperCase();
+            const salesInput = document.getElementById('tx-salesman-input');
+            const sales = (salesInput?.value || state.settings.defaultSalesman || 'DURI').trim().toUpperCase();
             const badge = document.getElementById('header-sales-badge');
             if (badge) {
-                badge.textContent = `Sales: ${salesVal || 'DURI'}`;
+                badge.textContent = `Sales: ${sales || '-'}`;
             }
             updateNextInvoicePreview();
         }
 
         function updateNextInvoicePreview() {
-            const salesVal = (document.getElementById('tx-salesman-input')?.value || state.settings.defaultSalesman || 'DURI').trim().toUpperCase();
+            const sales = document.getElementById('tx-salesman-input')?.value.trim() || state.settings.defaultSalesman || 'DURI';
             const el = document.getElementById('info-next-invoice');
             if (el) {
-                el.textContent = generateInvoiceNumber(salesVal);
+                el.textContent = generateInvoiceNo(sales);
             }
         }
 
@@ -1053,48 +1037,54 @@
             const unitSelect = document.getElementById('tx-unit-select');
             const hintEl = document.getElementById('tx-product-price-hint');
 
-            if (!unitSelect) return;
-
-            if (!product) {
-                unitSelect.innerHTML = '';
+            if (!product || !unitSelect) {
                 if (hintEl) hintEl.textContent = '';
                 updateItemSubtotalPreview();
                 return;
             }
 
-            const options = [];
-            if (product.isiCar > 0) {
-                options.push(`<option value="CAR" data-mult="${product.isiCar}">CAR (${product.isiCar} pcs)</option>`);
-            }
-            if (product.isiBox > 0) {
-                options.push(`<option value="BOX" data-mult="${product.isiBox}">BOX (${product.isiBox} pcs)</option>`);
-            }
-            options.push(`<option value="PCS" data-mult="1">PCS (1 pcs)</option>`);
+            const units = getAvailableUnits(product);
+            unitSelect.innerHTML = units.map(u =>
+                `<option value="${u.unit}" data-isi="${u.isi}">${u.unit}${u.isi > 1 ? ` (${u.isi} pcs)` : ''}</option>`
+            ).join('');
 
-            unitSelect.innerHTML = options.join('');
             if (hintEl) {
-                hintEl.textContent = `Harga/Unit (PCS): Rp ${formatCommaNumber(product.price)} (sudah termasuk PPN)`;
+                const details = [`Harga dasar: Rp ${formatCommaNumber(product.price)} / PCS`];
+                if (product.isiBox > 0) details.push(`1 BOX = ${product.isiBox} pcs`);
+                if (product.isiCar > 0) details.push(`1 CAR = ${product.isiCar} pcs`);
+                hintEl.textContent = details.join(' • ');
             }
 
             updateItemSubtotalPreview();
         }
 
-        function calculateItemValues(unitPrice, qty, multiplier, discountPercent) {
-            const bruto = Math.round(unitPrice * qty * multiplier);
-            const pct = Math.min(100, Math.max(0, Number(discountPercent) || 0));
-            const discountAmount = Math.round(bruto * (pct / 100));
+        function computeLineCalculation(product, unit, qty, discountPercent) {
+            const units = getAvailableUnits(product);
+            const foundUnit = units.find(u => u.unit === unit) || { unit: 'PCS', isi: 1 };
+            const safeQty = Math.max(1, parseInt(qty, 10) || 1);
+            const safeDisc = Math.min(100, Math.max(0, parseFloat(discountPercent) || 0));
+            const bruto = safeQty * foundUnit.isi * product.price;
+            const discountAmount = Math.round(bruto * (safeDisc / 100));
             const netto = bruto - discountAmount;
-            return { bruto, discountPercent: pct, discountAmount, netto };
+
+            return {
+                unit: foundUnit.unit,
+                isi: foundUnit.isi,
+                qty: safeQty,
+                unitPrice: product.price,
+                bruto,
+                discountPercent: safeDisc,
+                discountAmount,
+                netto
+            };
         }
 
         function updateItemSubtotalPreview() {
             const prodId = document.getElementById('tx-product-select')?.value;
             const product = state.products.find(p => p.id === prodId);
-            const unitSelect = document.getElementById('tx-unit-select');
-            const qty = Math.max(1, parseInt(document.getElementById('tx-qty-input')?.value, 10) || 1);
-            const discPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('tx-disc-input')?.value) || 0));
-            const selectedOpt = unitSelect?.options[unitSelect.selectedIndex];
-            const multiplier = selectedOpt ? (parseInt(selectedOpt.dataset.mult, 10) || 1) : 1;
+            const unit = document.getElementById('tx-unit-select')?.value || 'PCS';
+            const qty = document.getElementById('tx-qty-input')?.value || 1;
+            const disc = document.getElementById('tx-disc-input')?.value || 0;
 
             const brutoEl = document.getElementById('live-item-bruto');
             const discEl = document.getElementById('live-item-disc');
@@ -1107,224 +1097,172 @@
                 return;
             }
 
-            const calc = calculateItemValues(product.price, qty, multiplier, discPct);
+            const calc = computeLineCalculation(product, unit, qty, disc);
             if (brutoEl) brutoEl.textContent = `Rp ${formatCommaNumber(calc.bruto)}`;
             if (discEl) discEl.textContent = `Rp ${formatCommaNumber(calc.discountAmount)}`;
             if (nettoEl) nettoEl.textContent = `Rp ${formatCommaNumber(calc.netto)}`;
         }
 
-        // ==========================================
-        // 6. KERANJANG NOTA & SIMPAN TRANSAKSI
-        // ==========================================
         function addItemToCart() {
             const prodId = document.getElementById('tx-product-select')?.value;
             const product = state.products.find(p => p.id === prodId);
-            const unitSelect = document.getElementById('tx-unit-select');
-            const qty = parseInt(document.getElementById('tx-qty-input')?.value, 10);
-            const discPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('tx-disc-input')?.value) || 0));
-
             if (!product) {
                 showToast('Pilih barang terlebih dahulu.', 'error');
                 return;
             }
+
+            const unit = document.getElementById('tx-unit-select')?.value || 'PCS';
+            const qty = parseInt(document.getElementById('tx-qty-input')?.value, 10);
+            const disc = parseFloat(document.getElementById('tx-disc-input')?.value) || 0;
+
             if (!qty || qty < 1) {
-                showToast('Qty harus minimal 1.', 'error');
+                showToast('Jumlah Qty minimal 1.', 'error');
+                return;
+            }
+            if (disc < 0 || disc > 100) {
+                showToast('Diskon persentase harus antara 0% sampai 100%.', 'error');
                 return;
             }
 
-            const selectedOpt = unitSelect.options[unitSelect.selectedIndex];
-            const unit = selectedOpt ? selectedOpt.value : 'PCS';
-            const multiplier = selectedOpt ? (parseInt(selectedOpt.dataset.mult, 10) || 1) : 1;
-
-            // Gabungkan jika barang, satuan, dan persentase diskon identik
-            const existingIdx = state.cart.findIndex(
-                item => item.productId === product.id && item.unit === unit && item.discountPercent === discPct
-            );
-
-            if (existingIdx !== -1) {
-                const updatedQty = state.cart[existingIdx].qty + qty;
-                const calc = calculateItemValues(product.price, updatedQty, multiplier, discPct);
-                state.cart[existingIdx] = {
-                    ...state.cart[existingIdx],
-                    qty: updatedQty,
-                    bruto: calc.bruto,
-                    discountAmount: calc.discountAmount,
-                    netto: calc.netto
-                };
-            } else {
-                const calc = calculateItemValues(product.price, qty, multiplier, discPct);
-                state.cart.push({
-                    productId: product.id,
-                    name: product.name,
-                    unitPrice: product.price,
-                    qty,
-                    unit,
-                    multiplier,
-                    bruto: calc.bruto,
-                    discountPercent: calc.discountPercent,
-                    discountAmount: calc.discountAmount,
-                    netto: calc.netto
-                });
-            }
+            const calc = computeLineCalculation(product, unit, qty, disc);
+            state.cart.push({
+                productId: product.id,
+                name: product.name,
+                ...calc
+            });
 
             document.getElementById('tx-qty-input').value = 1;
             document.getElementById('tx-disc-input').value = 0;
             updateItemSubtotalPreview();
             renderCart();
-            showToast(`${product.name} (${qty} ${unit}) ditambahkan.`);
-        }
-
-        function updateCartQty(index, delta) {
-            const item = state.cart[index];
-            if (!item) return;
-
-            const newQty = item.qty + delta;
-            if (newQty <= 0) {
-                removeCartItem(index);
-                return;
-            }
-
-            const calc = calculateItemValues(item.unitPrice, newQty, item.multiplier, item.discountPercent);
-            state.cart[index] = {
-                ...item,
-                qty: newQty,
-                bruto: calc.bruto,
-                discountAmount: calc.discountAmount,
-                netto: calc.netto
-            };
-            renderCart();
+            showToast(`${product.name} ditambahkan ke nota.`);
         }
 
         function removeCartItem(index) {
             state.cart.splice(index, 1);
             renderCart();
+            showToast('Item dihapus dari keranjang.', 'info');
         }
 
         function clearCart() {
             state.cart = [];
             renderCart();
-            showToast('Keranjang dikosongkan.', 'info');
-        }
-
-        function calculateCartTotals() {
-            const totalBruto = state.cart.reduce((sum, item) => sum + item.bruto, 0);
-            const totalDiscount = state.cart.reduce((sum, item) => sum + item.discountAmount, 0);
-            const totalNetto = totalBruto - totalDiscount;
-            const rounding = 0;
-            const grandTotal = totalNetto + rounding;
-            return {
-                totalBruto,
-                totalDiscount,
-                totalNetto,
-                rounding,
-                grandTotal,
-                terbilang: numberToTerbilang(grandTotal)
-            };
+            showToast('Keranjang nota dikosongkan.', 'info');
         }
 
         function renderCart() {
             const container = document.getElementById('cart-items-container');
             const clearBtn = document.getElementById('btn-clear-cart');
+            const brutoEl = document.getElementById('summary-bruto');
+            const discEl = document.getElementById('summary-diskon');
+            const nettoEl = document.getElementById('summary-netto');
+            const grandEl = document.getElementById('summary-grand-total');
+            const terbilangEl = document.getElementById('summary-terbilang');
+
             if (!container) return;
 
-            if (clearBtn) {
-                clearBtn.classList.toggle('hidden', state.cart.length === 0);
-            }
-
             if (state.cart.length === 0) {
+                clearBtn?.classList.add('hidden');
                 container.innerHTML = `
-                    <div class="text-center py-7 px-3 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50/60">
-                        <p class="text-xs font-medium text-slate-500">Keranjang nota masih kosong.</p>
-                        <p class="text-[11px] text-slate-400 mt-1">Pilih barang lalu tekan "Tambahkan ke Daftar Nota".</p>
+                    <div class="text-center py-8 px-4 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50/50">
+                        <p class="text-xs sm:text-sm font-medium text-slate-500">Keranjang nota masih kosong.</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Pilih barang di form sebelah kiri lalu tekan Tambah.</p>
                     </div>
                 `;
             } else {
+                clearBtn?.classList.remove('hidden');
                 container.innerHTML = state.cart.map((item, idx) => `
-                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="min-w-0">
-                                <h4 class="font-bold text-xs sm:text-sm text-slate-900 leading-snug break-words">${escapeHtml(item.name)}</h4>
-                                <p class="text-[11px] text-slate-500 mt-0.5 font-mono">
-                                    Rp ${formatCommaNumber(item.unitPrice)}/PCS • ${item.multiplier} pcs/${escapeHtml(item.unit)}${item.discountPercent > 0 ? ` • Disk ${item.discountPercent}%` : ''}
-                                </p>
-                            </div>
-                            <button type="button" onclick="removeCartItem(${idx})" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-1.5 py-0.5 rounded hover:bg-rose-50 shrink-0" title="Hapus item">
-                                ✕
-                            </button>
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-2.5">
+                        <div class="min-w-0 space-y-0.5">
+                            <p class="font-bold text-xs sm:text-sm text-slate-900 break-words">${escapeHtml(item.name)}</p>
+                            <p class="text-[11px] text-slate-600 font-mono">
+                                ${formatTwoDigits(item.qty)} ${escapeHtml(item.unit)} × Rp ${formatCommaNumber(item.unitPrice)}${item.isi > 1 ? ` (×${item.isi} pcs)` : ''}
+                            </p>
+                            ${item.discountAmount > 0
+                                ? `<p class="text-[11px] text-rose-600 font-mono">Diskon ${item.discountPercent}%: -Rp ${formatCommaNumber(item.discountAmount)}</p>`
+                                : ''
+                            }
                         </div>
-                        <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70">
-                            <div class="inline-flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg p-0.5">
-                                <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">−</button>
-                                <span class="min-w-[44px] text-center font-mono text-xs font-bold text-slate-800">${formatTwoDigits(item.qty)} ${escapeHtml(item.unit)}</span>
-                                <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">+</button>
-                            </div>
-                            <div class="text-right">
-                                ${item.discountAmount > 0 ? `<div class="text-[10px] text-rose-600 font-mono">-Rp ${formatCommaNumber(item.discountAmount)}</div>` : ''}
-                                <div class="font-mono font-bold text-xs sm:text-sm text-brand-700">Rp ${formatCommaNumber(item.netto)}</div>
-                            </div>
+                        <div class="flex flex-col items-end gap-1.5 shrink-0">
+                            <span class="font-mono font-bold text-xs sm:text-sm text-brand-700">Rp ${formatCommaNumber(item.netto)}</span>
+                            <button type="button" onclick="removeCartItem(${idx})" class="text-[11px] font-semibold text-rose-600 hover:text-rose-700 px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100">
+                                Hapus
+                            </button>
                         </div>
                     </div>
                 `).join('');
             }
 
-            const totals = calculateCartTotals();
-            document.getElementById('summary-bruto').textContent = formatCommaNumber(totals.totalBruto);
-            document.getElementById('summary-diskon').textContent = formatReceiptDiscount(totals.totalDiscount);
-            document.getElementById('summary-netto').textContent = formatCommaNumber(totals.totalNetto);
-            document.getElementById('summary-grand-total').textContent = `Rp. ${formatCommaNumber(totals.grandTotal)}`;
-            document.getElementById('summary-terbilang').textContent = totals.terbilang;
+            const totalBruto = state.cart.reduce((sum, item) => sum + item.bruto, 0);
+            const totalDiscount = state.cart.reduce((sum, item) => sum + item.discountAmount, 0);
+            const totalNetto = totalBruto - totalDiscount;
+            const grandTotal = totalNetto;
+
+            if (brutoEl) brutoEl.textContent = formatCommaNumber(totalBruto);
+            if (discEl) discEl.textContent = formatReceiptDiscount(totalDiscount);
+            if (nettoEl) nettoEl.textContent = formatCommaNumber(totalNetto);
+            if (grandEl) grandEl.textContent = `Rp. ${formatCommaNumber(grandTotal)}`;
+            if (terbilangEl) terbilangEl.textContent = terbilang(grandTotal);
         }
 
         function saveAndPreviewInvoice() {
-            if (state.cart.length === 0) {
-                showToast('Tambahkan minimal 1 barang ke daftar nota terlebih dahulu.', 'error');
-                return;
-            }
-
             const storeId = document.getElementById('tx-store-select')?.value;
             const store = state.stores.find(s => s.id === storeId);
+            const salesman = (document.getElementById('tx-salesman-input')?.value || state.settings.defaultSalesman || 'DURI').trim().toUpperCase();
+
             if (!store) {
                 showToast('Pilih toko / pelanggan terlebih dahulu.', 'error');
                 return;
             }
+            if (!salesman) {
+                showToast('Kode salesman wajib diisi.', 'error');
+                return;
+            }
+            if (state.cart.length === 0) {
+                showToast('Tambahkan minimal 1 item barang ke keranjang nota.', 'error');
+                return;
+            }
 
-            const salesman = (document.getElementById('tx-salesman-input')?.value || state.settings.defaultSalesman || 'DURI').trim().toUpperCase();
-            const invoiceNo = generateInvoiceNumber(salesman);
-            const { ddmmyyyy } = getTodayFormatted();
-            const totals = calculateCartTotals();
+            const totalBruto = state.cart.reduce((sum, item) => sum + item.bruto, 0);
+            const totalDiscount = state.cart.reduce((sum, item) => sum + item.discountAmount, 0);
+            const totalNetto = totalBruto - totalDiscount;
+            const grandTotal = totalNetto;
+            const invoiceNo = generateInvoiceNo(salesman);
+            const dateDisplay = getTodayFormatted().display;
 
-            const invoice = {
-                id: `inv_${Date.now()}`,
-                npwp: state.settings.npwp || DEFAULT_SETTINGS.npwp,
+            const newInvoice = {
+                id: 'inv_' + Date.now(),
                 invoiceNo,
+                dateDisplay,
+                npwp: state.settings.npwp || DEFAULT_SETTINGS.npwp,
+                storeId: store.id,
                 storeCode: store.code,
                 storeName: store.name,
                 storeAddress: store.address,
-                dateDisplay: ddmmyyyy,
                 salesman,
-                items: cloneData(state.cart),
-                totalBruto: totals.totalBruto,
-                totalDiscount: totals.totalDiscount,
-                totalNetto: totals.totalNetto,
-                rounding: totals.rounding,
-                grandTotal: totals.grandTotal,
-                terbilang: totals.terbilang
+                items: state.cart.map(item => ({ ...item })),
+                totalBruto,
+                totalDiscount,
+                totalNetto,
+                grandTotal,
+                terbilang: terbilang(grandTotal)
             };
 
-            state.invoices.unshift(invoice);
+            state.invoices.unshift(newInvoice);
             state.settings.nextSequence = (parseInt(state.settings.nextSequence, 10) || 1) + 1;
+
             saveStorage(STORAGE_KEYS.INVOICES, state.invoices);
             saveStorage(STORAGE_KEYS.SETTINGS, state.settings);
 
             state.cart = [];
             renderCart();
             updateNextInvoicePreview();
-            openReceiptModal(invoice);
-            showToast('Nota berhasil disimpan dan siap dicetak.');
+            showToast(`Nota ${invoiceNo} berhasil disimpan!`);
+            openReceiptModal(newInvoice);
         }
 
         // ==========================================
-        // 7. MODAL PRATINJAU STRUK THERMAL 58MM
+        // 7. MODAL PRATINJAU STRUK THERMAL 80MM
         // ==========================================
         function openReceiptModal(invoice) {
             state.activeReceipt = invoice;
@@ -1334,79 +1272,82 @@
 
             const itemsHtml = invoice.items.map(item => `
                 <div style="margin-bottom: 5px;">
-                    <div style="display: grid; grid-template-columns: 1fr auto auto; column-gap: 6px; align-items: start;">
+                    <div style="display: grid; grid-template-columns: 1fr 56px 64px; column-gap: 6px; align-items: start;">
                         <span style="word-break: break-word;">${escapeHtml(item.name)}</span>
                         <span style="text-align: right; white-space: nowrap;">${formatCommaNumber(item.unitPrice)}</span>
-                        <span style="text-align: right; white-space: nowrap; min-width: 52px;">${formatCommaNumber(item.netto)}</span>
+                        <span style="text-align: right; white-space: nowrap;">${formatCommaNumber(item.netto)}</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 28px 34px 1fr auto; column-gap: 4px; align-items: center;">
+                    <div style="display: grid; grid-template-columns: 26px 40px 1fr 64px; column-gap: 6px; align-items: center;">
                         <span style="text-align: right;">${formatTwoDigits(item.qty)}</span>
                         <span style="text-align: left;">${escapeHtml(item.unit)}</span>
-                        <span style="text-align: right;">${formatCommaNumber(item.bruto)}</span>
-                        <span style="text-align: right; min-width: 52px;">${formatReceiptDiscount(item.discountAmount)}</span>
+                        <span style="text-align: right; white-space: nowrap;">${formatCommaNumber(item.bruto)}</span>
+                        <span style="text-align: right; white-space: nowrap;">${formatReceiptDiscount(item.discountAmount)}</span>
                     </div>
                 </div>
             `).join('');
 
             receiptEl.innerHTML = `
-                <div style="text-align: center; font-size: 9.5px; margin-bottom: 10px;">
-                    NPWP : ${escapeHtml(invoice.npwp)}
+                <div style="text-align: center; font-size: 8.8px; margin-bottom: 10px; line-height: 1.38;">
+                    <div>PT. AJINOMOTO SALES INDONESIA</div>
+                    <div>Jl. Laksda Yos Sudarso</div>
+                    <div>No. 77-78 Sunter, Jakarta 14350</div>
+                    <div>NPWP : ${escapeHtml(invoice.npwp)}</div>
                 </div>
 
-                <div style="text-align: center; font-weight: 700; font-size: 10px; margin-bottom: 10px;">
+                <div style="text-align: center; font-weight: 700; font-size: 9.8px; margin-bottom: 10px;">
                     ** NOTA PENJUALAN TUNAI **
                 </div>
 
-                <div style="font-size: 9.2px; margin-bottom: 10px; line-height: 1.35;">
-                    <div style="display: grid; grid-template-columns: 58px 8px 1fr;">
-                        <span>No</span><span>:</span><span style="overflow-wrap: anywhere; word-break: break-all;">${escapeHtml(invoice.invoiceNo)}</span>
+                <div style="font-size: 8.6px; margin-bottom: 10px; line-height: 1.4;">
+                    <div style="display: grid; grid-template-columns: 74px 10px 1fr; align-items: start;">
+                        <span style="white-space: nowrap;">No</span><span>:</span><span style="overflow-wrap: anywhere; word-break: break-all;">${escapeHtml(invoice.invoiceNo)}</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 58px 8px 1fr;">
-                        <span>Nama</span><span>:</span><span style="word-break: break-word;">${escapeHtml(invoice.storeName)}</span>
+                    <div style="display: grid; grid-template-columns: 74px 10px 1fr; align-items: start;">
+                        <span style="white-space: nowrap;">Nama</span><span>:</span><span style="word-break: break-word;">${escapeHtml(invoice.storeName)}</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 58px 8px 1fr;">
-                        <span>Alamat</span><span>:</span><span style="word-break: break-word;">${escapeHtml(invoice.storeAddress)}</span>
+                    <div style="display: grid; grid-template-columns: 74px 10px 1fr; align-items: start;">
+                        <span style="white-space: nowrap;">Alamat</span><span>:</span><span style="word-break: break-word;">${escapeHtml(invoice.storeAddress)}</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 58px 8px 1fr;">
-                        <span>Kode Toko</span><span>:</span><span style="word-break: break-all;">${escapeHtml(invoice.storeCode)}</span>
+                    <div style="display: grid; grid-template-columns: 74px 10px 1fr; align-items: start;">
+                        <span style="white-space: nowrap;">Kode Toko</span><span>:</span><span style="word-break: break-all;">${escapeHtml(invoice.storeCode)}</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 58px 8px 1fr;">
-                        <span>Tanggal</span><span>:</span><span>${escapeHtml(invoice.dateDisplay)}</span>
+                    <div style="display: grid; grid-template-columns: 74px 10px 1fr; align-items: start;">
+                        <span style="white-space: nowrap;">Tanggal</span><span>:</span><span>${escapeHtml(invoice.dateDisplay)}</span>
                     </div>
                 </div>
 
-                <div style="font-size: 9px; border-bottom: 1px dashed #000000; padding-bottom: 3px; margin-bottom: 5px;">
-                    <div style="display: grid; grid-template-columns: 1fr auto auto; column-gap: 6px;">
+                <div style="font-size: 8.5px; border-bottom: 1px dashed #000000; padding-bottom: 3px; margin-bottom: 5px;">
+                    <div style="display: grid; grid-template-columns: 1fr 56px 64px; column-gap: 6px;">
                         <span>Item Barang</span>
-                        <span style="text-align: right;">Hrg/Unit</span>
-                        <span style="text-align: right; min-width: 52px;">Netto+PPN</span>
+                        <span style="text-align: right; white-space: nowrap;">Hrg/Unit</span>
+                        <span style="text-align: right; white-space: nowrap;">Netto+PPN</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 28px 34px 1fr auto; column-gap: 4px;">
+                    <div style="display: grid; grid-template-columns: 26px 40px 1fr 64px; column-gap: 6px;">
                         <span style="text-align: right;">Qty</span>
                         <span>Unit</span>
                         <span style="text-align: right;">Bruto</span>
-                        <span style="text-align: right; min-width: 52px;">Discount</span>
+                        <span style="text-align: right;">Discount</span>
                     </div>
                 </div>
 
-                <div style="font-size: 9px; margin-bottom: 6px;">
+                <div style="font-size: 8.5px; margin-bottom: 6px;">
                     ${itemsHtml}
                 </div>
 
-                <div style="font-size: 9.2px; border-top: 1px dashed #000000; padding-top: 5px; margin-bottom: 6px;">
-                    <div style="display: flex; justify-content: space-between; padding-left: 52px;">
+                <div style="font-size: 8.8px; border-top: 1px dashed #000000; padding-top: 5px; margin-bottom: 6px;">
+                    <div style="display: flex; justify-content: space-between; padding-left: 78px;">
                         <span>Total Bruto</span>
                         <span>${formatCommaNumber(invoice.totalBruto)}</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding-left: 52px;">
+                    <div style="display: flex; justify-content: space-between; padding-left: 78px;">
                         <span>Total Diskon</span>
                         <span>${formatReceiptDiscount(invoice.totalDiscount)}</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding-left: 52px;">
+                    <div style="display: flex; justify-content: space-between; padding-left: 78px;">
                         <span>Total Netto</span>
                         <span>${formatCommaNumber(invoice.totalNetto)}</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding-left: 52px;">
+                    <div style="display: flex; justify-content: space-between; padding-left: 78px;">
                         <span>Pembulatan</span>
                         <span>0.0</span>
                     </div>
@@ -1416,28 +1357,28 @@
                     Total Pembayaran Rp. ${formatCommaNumber(invoice.grandTotal)}
                 </div>
 
-                <div style="font-size: 9px; margin-bottom: 10px; line-height: 1.3;">
+                <div style="font-size: 8.8px; margin-bottom: 10px; line-height: 1.35;">
                     <div>Terbilang</div>
                     <div style="word-break: break-word;">${escapeHtml(invoice.terbilang)}</div>
                 </div>
 
                 <!-- Footer Pengesahan (Tanpa QR Code) -->
-                <div style="font-size: 10px;">
+                <div style="font-size: 9px;">
                     <div style="margin-bottom: 4px;">Barang2 telah diterima</div>
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 28px;">
                         <span>Ttd Cap &amp; Toko</span>
                         <span>Salesman : ${escapeHtml(invoice.salesman)}</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding: 0 4px;">
-                        <span>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</span>
-                        <span>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</span>
+                    <div style="display: flex; justify-content: space-between; padding: 0 2px;">
+                        <span>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</span>
+                        <span>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</span>
                     </div>
                 </div>
 
                 <!-- Waktu Cetak & Kalimat Penutup (Rata Tengah) -->
-                <div style="font-size: 9.5px; text-align: center; margin-top: 14px; line-height: 1.35;">
+                <div style="font-size: 8.8px; text-align: center; margin-top: 14px; line-height: 1.38;">
                     <div id="receipt-printed-at" style="margin-bottom: 3px;">Printed : ${getCurrentPrintTimestamp()}</div>
-                    <div style="word-break: break-word;">Pelanggan yang terhormat, mintalah tanda terima ini sebagai bukti transaksi</div>
+                    <div style="max-width: 90%; margin: 0 auto; word-break: break-word;">Pelanggan yang terhormat, mintalah tanda terima ini sebagai bukti transaksi</div>
                     <div>Terima Kasih Atas Kerjasamanya</div>
                 </div>
             `;
@@ -1449,6 +1390,186 @@
         function closeReceiptModal() {
             const modal = document.getElementById('receipt-modal');
             if (modal) modal.classList.add('hidden');
+        }
+        // Pastikan perintah ESC M 1 (Font B = [0x1B, 0x4D, 0x01]) selalu terkirim
+        function ensureFontBBytes(bytes) {
+            const arr = Array.from(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
+            const hasFontB = arr.some((_, i) =>
+                arr[i] === 0x1B && arr[i + 1] === 0x4D && arr[i + 2] === 0x01
+            );
+            if (hasFontB) {
+                return new Uint8Array(arr);
+            }
+            const initIndex = arr.findIndex((_, i) => arr[i] === 0x1B && arr[i + 1] === 0x40);
+            const insertAt = initIndex !== -1 ? initIndex + 2 : 0;
+            arr.splice(insertAt, 0, 0x1B, 0x4D, 0x01);
+            return new Uint8Array(arr);
+        }
+
+        // Format metadata agar titik dua (:) sejajar vertikal dan lanjutan teks panjang tetap lurus
+        function formatMetaLines(label, value, totalWidth = 64, labelWidth = 14) {
+            const prefix = `${String(label ?? '').padEnd(labelWidth, ' ')}: `;
+            const indent = ' '.repeat(prefix.length);
+            const maxValWidth = Math.max(10, totalWidth - prefix.length);
+            const wrapped = wrapEscPosLines(value, maxValWidth);
+            return wrapped.map((line, idx) => (idx === 0 ? prefix : indent) + line);
+        }
+
+        // Generator byte ESC/POS menggunakan ReceiptPrinterEncoder (80mm / Font B / 64 kolom)
+        function encodeReceiptEscPos(nota, printedAt) {
+            const printTime = printedAt || getCurrentPrintTimestamp();
+            const EncoderClass = window.ReceiptPrinterEncoder || (window.PointOfSale && window.PointOfSale.ReceiptPrinterEncoder);
+
+            if (!EncoderClass) {
+                throw new Error('Library ReceiptPrinterEncoder belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
+            }
+
+            // Kertas thermal 80mm (576 dots) dengan Font B (9x17) = 64 karakter per baris
+            const RECEIPT_COLS = 64;
+            const NAME_W = 32;
+            const PRICE_W = 14;
+            const NETTO_W = 18;
+            const QTY_W = 6;
+            const GAP_W = 5;
+            const UNIT_W = 9;
+            const BRUTO_W = 26;
+            const DISC_W = 18;
+            const TOTAL_INDENT = ' '.repeat(20);
+            const divider = '-'.repeat(RECEIPT_COLS);
+
+            let encoder;
+            try {
+                encoder = new EncoderClass({ language: 'esc-pos', columns: RECEIPT_COLS });
+            } catch (_) {
+                encoder = new EncoderClass({ language: 'esc-pos', width: RECEIPT_COLS });
+            }
+
+            // Gunakan perintah hardware ESC a untuk perataan yang presisi di Font B
+            const setHardwareAlign = (mode) => {
+                if (typeof encoder.raw === 'function') {
+                    const alignByte = mode === 'center' ? 0x01 : mode === 'right' ? 0x02 : 0x00;
+                    encoder.raw([0x1B, 0x61, alignByte]);
+                } else {
+                    encoder.align(mode);
+                }
+            };
+
+            encoder.initialize();
+
+            // Aktifkan Font B (ESC M 1 / byte [0x1B, 0x4D, 0x01])
+            if (typeof encoder.raw === 'function') {
+                encoder.raw([0x1B, 0x4D, 0x01]);
+            } else if (typeof encoder.font === 'function') {
+                try {
+                    encoder.font('B');
+                } catch (_) {
+                    encoder.font('b');
+                }
+            }
+
+            // Header Perusahaan & Judul Nota
+            setHardwareAlign('center');
+            encoder
+                .line('PT. AJINOMOTO SALES INDONESIA')
+                .line('Jl. Laksda Yos Sudarso')
+                .line('No. 77-78 Sunter, Jakarta 14350')
+                .line(`NPWP : ${nota.npwp}`)
+                .newline()
+                .bold(true)
+                .line('** NOTA PENJUALAN TUNAI **')
+                .bold(false)
+                .newline();
+
+            // Metadata nota (titik dua sejajar di kolom ke-14)
+            setHardwareAlign('left');
+            formatMetaLines('No', nota.invoiceNo, RECEIPT_COLS, 14).forEach(line => encoder.line(line));
+            formatMetaLines('Nama', nota.storeName, RECEIPT_COLS, 14).forEach(line => encoder.line(line));
+            formatMetaLines('Alamat', nota.storeAddress, RECEIPT_COLS, 14).forEach(line => encoder.line(line));
+            formatMetaLines('Kode Toko', nota.storeCode, RECEIPT_COLS, 14).forEach(line => encoder.line(line));
+            formatMetaLines('Tanggal', nota.dateDisplay, RECEIPT_COLS, 14).forEach(line => encoder.line(line));
+            encoder.newline();
+
+            // Header tabel 2 baris (64 karakter)
+            encoder.line(
+                'Item Barang'.padEnd(NAME_W, ' ') +
+                'Hrg/Unit'.padStart(PRICE_W, ' ') +
+                'Netto+PPN'.padStart(NETTO_W, ' ')
+            );
+            encoder.line(
+                'Qty'.padStart(QTY_W, ' ') +
+                ' '.repeat(GAP_W) +
+                'Unit'.padEnd(UNIT_W, ' ') +
+                'Bruto'.padStart(BRUTO_W, ' ') +
+                'Discount'.padStart(DISC_W, ' ')
+            );
+            encoder.line(divider);
+
+            // Daftar item barang
+            nota.items.forEach(item => {
+                const priceStr = formatCommaNumber(item.unitPrice).padStart(PRICE_W, ' ');
+                const nettoStr = formatCommaNumber(item.netto).padStart(NETTO_W, ' ');
+
+                if (item.name.length <= NAME_W - 1) {
+                    encoder.line(item.name.padEnd(NAME_W, ' ') + priceStr + nettoStr);
+                } else {
+                    const nameLines = wrapEscPosLines(item.name, NAME_W - 1);
+                    encoder.line(nameLines[0].padEnd(NAME_W, ' ') + priceStr + nettoStr);
+                    for (let i = 1; i < nameLines.length; i++) {
+                        encoder.line(nameLines[i]);
+                    }
+                }
+
+                const qtyStr = formatTwoDigits(item.qty).padStart(QTY_W, ' ');
+                const unitStr = String(item.unit).slice(0, UNIT_W).padEnd(UNIT_W, ' ');
+                const brutoStr = formatCommaNumber(item.bruto).padStart(BRUTO_W, ' ');
+                const discStr = formatReceiptDiscount(item.discountAmount).padStart(DISC_W, ' ');
+                encoder.line(qtyStr + ' '.repeat(GAP_W) + unitStr + brutoStr + discStr);
+            });
+
+            // Ringkasan total
+            encoder
+                .line(divider)
+                .line(formatTwoColLine(`${TOTAL_INDENT}Total Bruto`, formatCommaNumber(nota.totalBruto), RECEIPT_COLS))
+                .line(formatTwoColLine(`${TOTAL_INDENT}Total Diskon`, formatReceiptDiscount(nota.totalDiscount), RECEIPT_COLS))
+                .line(formatTwoColLine(`${TOTAL_INDENT}Total Netto`, formatCommaNumber(nota.totalNetto), RECEIPT_COLS))
+                .line(formatTwoColLine(`${TOTAL_INDENT}Pembulatan`, '0.0', RECEIPT_COLS))
+                .line(divider);
+
+            setHardwareAlign('center');
+            encoder
+                .bold(true)
+                .line(`Total Pembayaran Rp. ${formatCommaNumber(nota.grandTotal)}`)
+                .bold(false);
+
+            setHardwareAlign('left');
+            encoder.line('Terbilang');
+            wrapEscPosLines(nota.terbilang, RECEIPT_COLS).forEach(line => encoder.line(line));
+            encoder.newline();
+
+            // Footer Pengesahan (Tanpa QR Code)
+            encoder
+                .line('Barang2 telah diterima')
+                .line(formatTwoColLine('Ttd Cap & Toko', `Salesman : ${nota.salesman}`, RECEIPT_COLS))
+                .newline()
+                .newline()
+                .newline()
+                .line(formatTwoColLine('(              )', '(              )', RECEIPT_COLS))
+                .newline();
+
+            setHardwareAlign('center');
+            encoder.line(`Printed : ${printTime}`);
+            wrapEscPosLines('Pelanggan yang terhormat, mintalah tanda terima ini sebagai bukti transaksi', 44).forEach(line => {
+                encoder.line(line);
+            });
+            encoder.line('Terima Kasih Atas Kerjasamanya');
+
+            setHardwareAlign('left');
+            encoder
+                .newline()
+                .newline()
+                .newline();
+
+            return ensureFontBBytes(encoder.encode());
         }
 
         // ==========================================
@@ -1666,108 +1787,6 @@
                 }
                 await new Promise(resolve => setTimeout(resolve, 15));
             }
-        }
-
-        // Generator byte ESC/POS menggunakan ReceiptPrinterEncoder (32 kolom / 58mm)
-        function encodeReceiptEscPos(nota, printedAt) {
-            const printTime = printedAt || getCurrentPrintTimestamp();
-            const EncoderClass = window.ReceiptPrinterEncoder || (window.PointOfSale && window.PointOfSale.ReceiptPrinterEncoder);
-
-            if (!EncoderClass) {
-                throw new Error('Library ReceiptPrinterEncoder belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
-            }
-
-            let encoder;
-            try {
-                encoder = new EncoderClass({ language: 'esc-pos', columns: 32 });
-            } catch (_) {
-                encoder = new EncoderClass({ language: 'esc-pos', width: 32 });
-            }
-
-            const divider = '-'.repeat(32);
-
-            encoder
-                .initialize()
-                .align('center')
-                .line(`NPWP : ${nota.npwp}`)
-                .newline()
-                .bold(true)
-                .line('** NOTA PENJUALAN TUNAI **')
-                .bold(false)
-                .newline()
-                .align('left');
-
-            // Metadata nota
-            wrapEscPosLines(`No        : ${nota.invoiceNo}`, 32).forEach(line => encoder.line(line));
-            wrapEscPosLines(`Nama      : ${nota.storeName}`, 32).forEach(line => encoder.line(line));
-            wrapEscPosLines(`Alamat    : ${nota.storeAddress}`, 32).forEach(line => encoder.line(line));
-            encoder.line(`Kode Toko : ${nota.storeCode}`);
-            encoder.line(`Tanggal   : ${nota.dateDisplay}`);
-            encoder.newline();
-
-            // Header tabel 2 baris (32 karakter)
-            encoder.line('Item Barang    Hrg/Unit  Netto+P');
-            encoder.line(' Qty Unit         Bruto Discount');
-            encoder.line(divider);
-
-            // Daftar item barang
-            nota.items.forEach(item => {
-                const priceStr = formatCommaNumber(item.unitPrice).padStart(7, ' ');
-                const nettoStr = formatCommaNumber(item.netto).padStart(9, ' ');
-
-                if (item.name.length <= 15) {
-                    encoder.line(item.name.padEnd(15, ' ') + ' ' + priceStr + nettoStr);
-                } else {
-                    wrapEscPosLines(item.name, 32).forEach(line => encoder.line(line));
-                    encoder.line(' '.repeat(16) + priceStr + nettoStr);
-                }
-
-                const qtyUnit = ` ${formatTwoDigits(item.qty)} ${String(item.unit).slice(0, 4).padEnd(4, ' ')}`;
-                const brutoStr = formatCommaNumber(item.bruto).padStart(13, ' ');
-                const discStr = formatReceiptDiscount(item.discountAmount).padStart(10, ' ');
-                encoder.line((qtyUnit + brutoStr + discStr).slice(0, 32));
-            });
-
-            encoder
-                .line(divider)
-                .line(formatTwoColLine('      Total Bruto', formatCommaNumber(nota.totalBruto), 32))
-                .line(formatTwoColLine('      Total Diskon', formatReceiptDiscount(nota.totalDiscount), 32))
-                .line(formatTwoColLine('      Total Netto', formatCommaNumber(nota.totalNetto), 32))
-                .line(formatTwoColLine('      Pembulatan', '0.0', 32))
-                .line(divider)
-                .align('center')
-                .bold(true)
-                .line(`Total Pembayaran Rp. ${formatCommaNumber(nota.grandTotal)}`)
-                .bold(false)
-                .align('left')
-                .line('Terbilang');
-
-            wrapEscPosLines(nota.terbilang, 32).forEach(line => encoder.line(line));
-            encoder.newline();
-
-            // Footer Pengesahan (Tanpa QR Code)
-            encoder
-                .line('Barang2 telah diterima')
-                .line(formatTwoColLine('Ttd Cap & Toko', `Salesman : ${nota.salesman}`, 32))
-                .newline()
-                .newline()
-                .line(formatTwoColLine(' (         )', '(         ) ', 32))
-                .newline()
-                .align('center')
-                .line(`Printed : ${printTime}`);
-
-            wrapEscPosLines('Pelanggan yang terhormat, mintalah tanda terima ini sebagai bukti transaksi', 32).forEach(line => {
-                encoder.line(line);
-            });
-
-            encoder
-                .line('Terima Kasih Atas Kerjasamanya')
-                .align('left')
-                .newline()
-                .newline()
-                .newline();
-
-            return encoder.encode();
         }
 
         async function printViaWebBluetooth() {
