@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -9,11 +10,14 @@
     <!-- Google Fonts: Inter & Roboto Mono untuk struk thermal 80mm -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <!-- Library html2canvas & ReceiptPrinterEncoder (ESC/POS Generator) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@point-of-sale/receipt-printer-encoder@4.0.1/dist/receipt-printer-encoder.umd.js"></script>
-    
+    <script
+        src="https://cdn.jsdelivr.net/npm/@point-of-sale/receipt-printer-encoder@4.0.1/dist/receipt-printer-encoder.umd.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -39,7 +43,8 @@
 
     <style>
         /* Cegah pergeseran horizontal halaman pada layar HP */
-        html, body {
+        html,
+        body {
             max-width: 100%;
             overflow-x: hidden;
         }
@@ -49,13 +54,16 @@
             width: 5px;
             height: 5px;
         }
+
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 9999px;
         }
+
         /* Styling khusus Kertas Struk Thermal 80mm pada layar */
         .receipt-paper {
             width: 80mm;
@@ -79,16 +87,19 @@
         }
 
         /* Efek gerigi kertas struk di bagian atas dan bawah (hanya tampilan layar) */
-        .receipt-edge-top, .receipt-edge-bottom {
+        .receipt-edge-top,
+        .receipt-edge-bottom {
             width: 80mm;
             max-width: 100%;
             height: 6px;
             margin: 0 auto;
             background-size: 10px 6px;
         }
+
         .receipt-edge-top {
             background-image: radial-gradient(circle at 5px 0, transparent 4px, #ffffff 4.5px);
         }
+
         .receipt-edge-bottom {
             background-image: radial-gradient(circle at 5px 6px, transparent 4px, #ffffff 4.5px);
         }
@@ -100,7 +111,8 @@
                 margin: 0mm;
             }
 
-            html, body {
+            html,
+            body {
                 width: 80mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
@@ -110,7 +122,11 @@
             }
 
             /* Sembunyikan seluruh elemen UI aplikasi */
-            #app-shell, #toast-container, .no-print, .receipt-edge-top, .receipt-edge-bottom {
+            #app-shell,
+            #toast-container,
+            .no-print,
+            .receipt-edge-top,
+            .receipt-edge-bottom {
                 display: none !important;
             }
 
@@ -161,49 +177,60 @@
         }
     </style>
 </head>
+
 <body class="bg-slate-100 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
 
     <!-- Toast Notification Container (Pengganti alert()) -->
-    <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container"
+        class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- MAIN APP SHELL -->
     <div id="app-shell" class="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col pb-20 md:pb-6">
-        
+
         <!-- Top Header & Desktop Navigation -->
         <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
             <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
                 <!-- Brand Identity -->
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-10 h-10 shrink-0 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
+                    <div
+                        class="w-10 h-10 shrink-0 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight truncate">NotaTunai POS</h1>
+                        <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight truncate">NotaTunai POS
+                        </h1>
                         <p class="text-xs text-slate-500 truncate">Thermal 80mm • Siap Cetak Bluetooth</p>
                     </div>
                 </div>
 
                 <!-- Desktop Navigation Tabs -->
                 <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
-                    <button onclick="switchTab('transaksi')" data-nav="transaksi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-brand-600 shadow-xs">
+                    <button onclick="switchTab('transaksi')" data-nav="transaksi"
+                        class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-brand-600 shadow-xs">
                         Transaksi
                     </button>
-                    <button onclick="switchTab('riwayat')" data-nav="riwayat" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <button onclick="switchTab('riwayat')" data-nav="riwayat"
+                        class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
                         Riwayat Nota
                     </button>
-                    <button onclick="switchTab('master')" data-nav="master" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <button onclick="switchTab('master')" data-nav="master"
+                        class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
                         Data Master
                     </button>
-                    <button onclick="switchTab('pengaturan')" data-nav="pengaturan" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <button onclick="switchTab('pengaturan')" data-nav="pengaturan"
+                        class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
                         Pengaturan
                     </button>
                 </nav>
 
                 <!-- Quick Badge Info -->
                 <div class="flex items-center gap-2 shrink-0 max-w-[40%] sm:max-w-none">
-                    <span id="header-sales-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 truncate block">
+                    <span id="header-sales-badge"
+                        class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 truncate block">
                         Sales: DURI
                     </span>
                 </div>
@@ -218,54 +245,69 @@
             <!-- ========================================== -->
             <section id="tab-transaksi" class="tab-content space-y-4">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-                    
+
                     <!-- Kolom Kiri: Info Pelanggan & Tambah Barang -->
                     <div class="lg:col-span-7 min-w-0 space-y-4">
-                        
+
                         <!-- Card 1: Informasi Pelanggan & Salesman -->
-                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 min-w-0">
+                        <div
+                            class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 min-w-0">
                             <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                                <h2 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2 min-w-0">
-                                    <span class="w-6 h-6 shrink-0 rounded-full bg-brand-100 text-brand-600 text-xs flex items-center justify-center font-bold">1</span>
+                                <h2
+                                    class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2 min-w-0">
+                                    <span
+                                        class="w-6 h-6 shrink-0 rounded-full bg-brand-100 text-brand-600 text-xs flex items-center justify-center font-bold">1</span>
                                     <span class="truncate">Data Toko & Salesman</span>
                                 </h2>
-                                <span id="preview-date-badge" class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg shrink-0"></span>
+                                <span id="preview-date-badge"
+                                    class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg shrink-0"></span>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div class="sm:col-span-2 min-w-0">
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Pelanggan / Toko</label>
-                                    <select id="tx-store-select" onchange="handleStoreChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Pelanggan /
+                                        Toko</label>
+                                    <select id="tx-store-select" onchange="handleStoreChange()"
+                                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
                                     </select>
                                 </div>
                                 <div class="min-w-0">
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">Kode Salesman</label>
-                                    <input type="text" id="tx-salesman-input" oninput="updateSalesmanBadge()" placeholder="Misal: DURI" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold uppercase text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
+                                    <input type="text" id="tx-salesman-input" oninput="updateSalesmanBadge()"
+                                        placeholder="Misal: DURI"
+                                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold uppercase text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
                                 </div>
                             </div>
 
                             <!-- Info Detail Toko Terpilih (Anti-Overflow untuk Nomor Nota Panjang) -->
-                            <div id="tx-store-info" class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-xs space-y-1.5 min-w-0 overflow-hidden">
+                            <div id="tx-store-info"
+                                class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-xs space-y-1.5 min-w-0 overflow-hidden">
                                 <div class="flex items-start justify-between gap-2 min-w-0">
                                     <span class="text-slate-500 shrink-0">Kode Toko:</span>
-                                    <span id="info-store-code" class="font-mono font-bold text-slate-800 text-right break-all min-w-0">-</span>
+                                    <span id="info-store-code"
+                                        class="font-mono font-bold text-slate-800 text-right break-all min-w-0">-</span>
                                 </div>
                                 <div class="flex items-start justify-between gap-2 min-w-0">
                                     <span class="text-slate-500 shrink-0">Alamat:</span>
-                                    <span id="info-store-address" class="font-medium text-slate-700 text-right break-words min-w-0">-</span>
+                                    <span id="info-store-address"
+                                        class="font-medium text-slate-700 text-right break-words min-w-0">-</span>
                                 </div>
-                                <div class="pt-1.5 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-3 min-w-0">
+                                <div
+                                    class="pt-1.5 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-3 min-w-0">
                                     <span class="text-slate-500 shrink-0">Est. Nomor Nota:</span>
-                                    <span id="info-next-invoice" style="overflow-wrap: anywhere;" class="font-mono font-semibold text-brand-600 break-all sm:text-right leading-snug min-w-0">-</span>
+                                    <span id="info-next-invoice" style="overflow-wrap: anywhere;"
+                                        class="font-mono font-semibold text-brand-600 break-all sm:text-right leading-snug min-w-0">-</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Card 2: Form Tambah Item Barang -->
-                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 min-w-0">
+                        <div
+                            class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 min-w-0">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                                 <h2 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-600 text-xs flex items-center justify-center font-bold">2</span>
+                                    <span
+                                        class="w-6 h-6 rounded-full bg-brand-100 text-brand-600 text-xs flex items-center justify-center font-bold">2</span>
                                     Input Item Barang
                                 </h2>
                             </div>
@@ -273,29 +315,38 @@
                             <div class="space-y-3">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Barang</label>
-                                    <select id="tx-product-select" onchange="handleProductSelectChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
+                                    <select id="tx-product-select" onchange="handleProductSelectChange()"
+                                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
                                     </select>
                                     <p id="tx-product-price-hint" class="text-xs text-slate-500 mt-1"></p>
                                 </div>
 
                                 <div class="grid grid-cols-3 gap-2.5">
                                     <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Satuan (Unit)</label>
-                                        <select id="tx-unit-select" onchange="updateItemSubtotalPreview()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Satuan
+                                            (Unit)</label>
+                                        <select id="tx-unit-select" onchange="updateItemSubtotalPreview()"
+                                            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
                                         </select>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-600 mb-1">Qty</label>
-                                        <input type="number" id="tx-qty-input" value="1" min="1" step="1" oninput="updateItemSubtotalPreview()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-center text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
+                                        <input type="number" id="tx-qty-input" value="1" min="1" step="1"
+                                            oninput="updateItemSubtotalPreview()"
+                                            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-center text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Diskon (%)</label>
-                                        <input type="number" id="tx-disc-input" value="0" min="0" max="100" step="0.1" oninput="updateItemSubtotalPreview()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-center text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Diskon
+                                            (%)</label>
+                                        <input type="number" id="tx-disc-input" value="0" min="0" max="100" step="0.1"
+                                            oninput="updateItemSubtotalPreview()"
+                                            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-center text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none">
                                     </div>
                                 </div>
 
                                 <!-- Live Preview Kalkulasi Item Sebelum Masuk Keranjang -->
-                                <div class="bg-brand-50/70 border border-brand-100 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div
+                                    class="bg-brand-50/70 border border-brand-100 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                                     <div>
                                         <span class="text-slate-500">Bruto:</span>
                                         <strong id="live-item-bruto" class="text-slate-800">Rp 0</strong>
@@ -309,9 +360,11 @@
                                     </div>
                                 </div>
 
-                                <button type="button" onclick="addItemToCart()" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-xs">
+                                <button type="button" onclick="addItemToCart()"
+                                    class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-xs">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 4v16m8-8H4"></path>
                                     </svg>
                                     Tambahkan ke Daftar Nota
                                 </button>
@@ -321,14 +374,17 @@
 
                     <!-- Kolom Kanan: Keranjang Nota & Ringkasan Pembayaran -->
                     <div class="lg:col-span-5 min-w-0 space-y-4">
-                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col justify-between min-w-0">
+                        <div
+                            class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col justify-between min-w-0">
                             <div>
                                 <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
                                     <h2 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">
-                                        <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-600 text-xs flex items-center justify-center font-bold">3</span>
+                                        <span
+                                            class="w-6 h-6 rounded-full bg-brand-100 text-brand-600 text-xs flex items-center justify-center font-bold">3</span>
                                         Rincian Keranjang Nota
                                     </h2>
-                                    <button type="button" onclick="clearCart()" id="btn-clear-cart" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50">
+                                    <button type="button" onclick="clearCart()" id="btn-clear-cart"
+                                        class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50">
                                         Kosongkan
                                     </button>
                                 </div>
@@ -361,16 +417,21 @@
                                 <div class="bg-brand-50 rounded-xl p-3 mt-2 border border-brand-200">
                                     <div class="flex justify-between items-center">
                                         <span class="font-bold text-slate-800 text-sm">Total Pembayaran</span>
-                                        <span id="summary-grand-total" class="font-mono font-bold text-lg text-brand-700">Rp. 0</span>
+                                        <span id="summary-grand-total"
+                                            class="font-mono font-bold text-lg text-brand-700">Rp. 0</span>
                                     </div>
                                     <p class="text-[11px] text-slate-600 mt-1 italic leading-snug">
-                                        Terbilang: <span id="summary-terbilang" class="font-medium text-slate-800">nol rupiah</span>
+                                        Terbilang: <span id="summary-terbilang" class="font-medium text-slate-800">nol
+                                            rupiah</span>
                                     </p>
                                 </div>
 
-                                <button type="button" onclick="saveAndPreviewInvoice()" class="w-full mt-3 py-3.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md shadow-brand-600/20 transition-all">
+                                <button type="button" onclick="saveAndPreviewInvoice()"
+                                    class="w-full mt-3 py-3.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md shadow-brand-600/20 transition-all">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                                        </path>
                                     </svg>
                                     Simpan & Lihat Struk
                                 </button>
@@ -385,15 +446,21 @@
             <!-- ========================================== -->
             <section id="tab-riwayat" class="tab-content hidden space-y-4">
                 <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
                         <div>
                             <h2 class="font-bold text-slate-900 text-base sm:text-lg">Riwayat Nota Penjualan</h2>
-                            <p class="text-xs text-slate-500">Klik nota untuk membuka pratinjau cetak thermal 80mm atau unduh gambar PNG.</p>
+                            <p class="text-xs text-slate-500">Klik nota untuk membuka pratinjau cetak thermal 80mm atau
+                                unduh gambar PNG.</p>
                         </div>
                         <div class="relative w-full sm:w-64">
-                            <input type="text" id="history-search" oninput="renderHistoryList()" placeholder="Cari nomor nota / toko..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-xs sm:text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
-                            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            <input type="text" id="history-search" oninput="renderHistoryList()"
+                                placeholder="Cari nomor nota / toko..."
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-xs sm:text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                             </svg>
                         </div>
                     </div>
@@ -410,10 +477,12 @@
             <section id="tab-master" class="tab-content hidden space-y-4">
                 <!-- Sub-tab switcher -->
                 <div class="bg-white p-1.5 rounded-2xl border border-slate-200 inline-flex w-full sm:w-auto shadow-xs">
-                    <button onclick="switchMasterSubTab('barang')" id="subtab-btn-barang" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white transition-all">
+                    <button onclick="switchMasterSubTab('barang')" id="subtab-btn-barang"
+                        class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white transition-all">
                         Master Barang
                     </button>
-                    <button onclick="switchMasterSubTab('toko')" id="subtab-btn-toko" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    <button onclick="switchMasterSubTab('toko')" id="subtab-btn-toko"
+                        class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
                         Master Toko / Pelanggan
                     </button>
                 </div>
@@ -424,31 +493,43 @@
                     <div class="lg:col-span-5">
                         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                                <h3 id="product-form-title" class="font-bold text-slate-800 text-sm sm:text-base">Tambah Barang Baru</h3>
-                                <button type="button" id="btn-cancel-product-edit" onclick="resetProductForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 underline">Batal Edit</button>
+                                <h3 id="product-form-title" class="font-bold text-slate-800 text-sm sm:text-base">Tambah
+                                    Barang Baru</h3>
+                                <button type="button" id="btn-cancel-product-edit" onclick="resetProductForm()"
+                                    class="hidden text-xs text-slate-500 hover:text-slate-800 underline">Batal
+                                    Edit</button>
                             </div>
                             <input type="hidden" id="prod-edit-id">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang (Tercetak di Bon)</label>
-                                <input type="text" id="prod-name" placeholder="Contoh: Ajinomoto 5Rb 90 gr Rp" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang (Tercetak di
+                                    Bon)</label>
+                                <input type="text" id="prod-name" placeholder="Contoh: Ajinomoto 5Rb 90 gr Rp"
+                                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Harga / Unit PCS (Sudah Termasuk PPN)</label>
-                                <input type="number" id="prod-price" min="1" placeholder="Contoh: 4450" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Harga / Unit PCS (Sudah
+                                    Termasuk PPN)</label>
+                                <input type="number" id="prod-price" min="1" placeholder="Contoh: 4450"
+                                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Isi per BOX (PCS)</label>
-                                    <input type="number" id="prod-box" min="0" value="0" placeholder="0 jika tidak ada" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Isi per BOX
+                                        (PCS)</label>
+                                    <input type="number" id="prod-box" min="0" value="0" placeholder="0 jika tidak ada"
+                                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
                                     <span class="text-[10px] text-slate-400">Isi 0 jika tidak pakai BOX</span>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Isi per CAR (PCS)</label>
-                                    <input type="number" id="prod-car" min="0" value="0" placeholder="Contoh: 120" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Isi per CAR
+                                        (PCS)</label>
+                                    <input type="number" id="prod-car" min="0" value="0" placeholder="Contoh: 120"
+                                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
                                     <span class="text-[10px] text-slate-400">Isi 0 jika tidak pakai CAR</span>
                                 </div>
                             </div>
-                            <button type="button" onclick="saveProduct()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all">
+                            <button type="button" onclick="saveProduct()"
+                                class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all">
                                 Simpan Data Barang
                             </button>
                         </div>
@@ -457,7 +538,8 @@
                     <!-- Daftar Master Barang -->
                     <div class="lg:col-span-7">
                         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
-                            <h3 class="font-bold text-slate-800 text-sm sm:text-base border-b border-slate-100 pb-2.5">Daftar Barang Tersedia</h3>
+                            <h3 class="font-bold text-slate-800 text-sm sm:text-base border-b border-slate-100 pb-2.5">
+                                Daftar Barang Tersedia</h3>
                             <div id="master-products-list" class="space-y-2.5"></div>
                         </div>
                     </div>
@@ -469,23 +551,31 @@
                     <div class="lg:col-span-5">
                         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                                <h3 id="store-form-title" class="font-bold text-slate-800 text-sm sm:text-base">Tambah Toko Baru</h3>
-                                <button type="button" id="btn-cancel-store-edit" onclick="resetStoreForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 underline">Batal Edit</button>
+                                <h3 id="store-form-title" class="font-bold text-slate-800 text-sm sm:text-base">Tambah
+                                    Toko Baru</h3>
+                                <button type="button" id="btn-cancel-store-edit" onclick="resetStoreForm()"
+                                    class="hidden text-xs text-slate-500 hover:text-slate-800 underline">Batal
+                                    Edit</button>
                             </div>
                             <input type="hidden" id="store-edit-id">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Kode Toko</label>
-                                <input type="text" id="store-code" placeholder="Contoh: 100393134" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
+                                <input type="text" id="store-code" placeholder="Contoh: 100393134"
+                                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Toko / Pelanggan</label>
-                                <input type="text" id="store-name" placeholder="Contoh: Bakso LELEK ASTRID" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Toko /
+                                    Pelanggan</label>
+                                <input type="text" id="store-name" placeholder="Contoh: Bakso LELEK ASTRID"
+                                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat</label>
-                                <input type="text" id="store-address" placeholder="Contoh: asrama tribrata" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
+                                <input type="text" id="store-address" placeholder="Contoh: asrama tribrata"
+                                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-brand-500 focus:bg-white focus:outline-none">
                             </div>
-                            <button type="button" onclick="saveStore()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all">
+                            <button type="button" onclick="saveStore()"
+                                class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all">
                                 Simpan Data Toko
                             </button>
                         </div>
@@ -494,7 +584,8 @@
                     <!-- Daftar Master Toko -->
                     <div class="lg:col-span-7">
                         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
-                            <h3 class="font-bold text-slate-800 text-sm sm:text-base border-b border-slate-100 pb-2.5">Daftar Toko / Pelanggan</h3>
+                            <h3 class="font-bold text-slate-800 text-sm sm:text-base border-b border-slate-100 pb-2.5">
+                                Daftar Toko / Pelanggan</h3>
                             <div id="master-stores-list" class="space-y-2.5"></div>
                         </div>
                     </div>
@@ -513,33 +604,42 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor NPWP Header Struk</label>
-                            <input type="text" id="set-npwp" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor NPWP Header
+                                Struk</label>
+                            <input type="text" id="set-npwp"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Prefix Nomor Nota</label>
-                            <input type="text" id="set-prefix" oninput="updateSettingsInvoicePreview()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
+                            <input type="text" id="set-prefix" oninput="updateSettingsInvoicePreview()"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Kode Area / Cabang</label>
-                            <input type="text" id="set-area" oninput="updateSettingsInvoicePreview()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono uppercase focus:border-brand-500 focus:bg-white focus:outline-none">
+                            <input type="text" id="set-area" oninput="updateSettingsInvoicePreview()"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono uppercase focus:border-brand-500 focus:bg-white focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Default Kode Salesman</label>
-                            <input type="text" id="set-salesman" oninput="updateSettingsInvoicePreview()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono uppercase focus:border-brand-500 focus:bg-white focus:outline-none">
+                            <input type="text" id="set-salesman" oninput="updateSettingsInvoicePreview()"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono uppercase focus:border-brand-500 focus:bg-white focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Urut Berikutnya</label>
-                            <input type="number" id="set-seq" min="1" oninput="updateSettingsInvoicePreview()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
+                            <input type="number" id="set-seq" min="1" oninput="updateSettingsInvoicePreview()"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono focus:border-brand-500 focus:bg-white focus:outline-none">
                         </div>
-                        <div class="sm:col-span-2 bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-xs min-w-0 overflow-hidden">
+                        <div
+                            class="sm:col-span-2 bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-xs min-w-0 overflow-hidden">
                             <span class="text-slate-500 block mb-1">Pratinjau Format Nomor Nota:</span>
-                            <span id="settings-invoice-preview" style="overflow-wrap: anywhere;" class="font-mono font-semibold text-brand-600 break-all leading-snug block">-</span>
+                            <span id="settings-invoice-preview" style="overflow-wrap: anywhere;"
+                                class="font-mono font-semibold text-brand-600 break-all leading-snug block">-</span>
                         </div>
                     </div>
 
                     <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                        <button type="button" onclick="saveSettings()" class="flex-1 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all">
+                        <button type="button" onclick="saveSettings()"
+                            class="flex-1 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all">
                             Simpan Pengaturan
                         </button>
                     </div>
@@ -549,17 +649,21 @@
                 <div class="bg-rose-50/70 rounded-2xl p-5 border border-rose-200 space-y-3">
                     <h3 class="font-bold text-rose-900 text-sm">Reset Data Demo</h3>
                     <p class="text-xs text-rose-700 leading-relaxed">
-                        Gunakan tombol ini untuk mengembalikan seluruh Master Barang, Master Toko, Pengaturan, dan contoh Riwayat Nota awal ke kondisi semula saat memulai.
+                        Gunakan tombol ini untuk mengembalikan seluruh Master Barang, Master Toko, Pengaturan, dan
+                        contoh Riwayat Nota awal ke kondisi semula saat memulai.
                     </p>
                     <div id="reset-confirm-box" class="flex items-center gap-2">
-                        <button type="button" onclick="askResetConfirmation()" id="btn-ask-reset" class="py-2.5 px-4 rounded-xl bg-white border border-rose-300 text-rose-700 hover:bg-rose-100 font-semibold text-xs transition-all">
+                        <button type="button" onclick="askResetConfirmation()" id="btn-ask-reset"
+                            class="py-2.5 px-4 rounded-xl bg-white border border-rose-300 text-rose-700 hover:bg-rose-100 font-semibold text-xs transition-all">
                             Reset Data Demo ke Awal
                         </button>
                         <div id="reset-confirm-actions" class="hidden flex items-center gap-2">
-                            <button type="button" onclick="executeResetDemo()" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs">
+                            <button type="button" onclick="executeResetDemo()"
+                                class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs">
                                 Ya, Reset Sekarang
                             </button>
-                            <button type="button" onclick="cancelResetConfirmation()" class="py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs">
+                            <button type="button" onclick="cancelResetConfirmation()"
+                                class="py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs">
                                 Batal
                             </button>
                         </div>
@@ -570,29 +674,41 @@
         </main>
 
         <!-- BOTTOM NAVIGATION BAR (KHUSUS MOBILE) -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex justify-around items-center h-16 px-1 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-            <button onclick="switchTab('transaksi')" data-nav="transaksi" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-brand-600 font-bold">
+        <nav
+            class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex justify-around items-center h-16 px-1 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+            <button onclick="switchTab('transaksi')" data-nav="transaksi"
+                class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-brand-600 font-bold">
                 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <span class="text-[11px]">Transaksi</span>
             </button>
-            <button onclick="switchTab('riwayat')" data-nav="riwayat" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-slate-500 font-medium">
+            <button onclick="switchTab('riwayat')" data-nav="riwayat"
+                class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-slate-500 font-medium">
                 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                    </path>
                 </svg>
                 <span class="text-[11px]">Riwayat</span>
             </button>
-            <button onclick="switchTab('master')" data-nav="master" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-slate-500 font-medium">
+            <button onclick="switchTab('master')" data-nav="master"
+                class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-slate-500 font-medium">
                 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
                 </svg>
                 <span class="text-[11px]">Master</span>
             </button>
-            <button onclick="switchTab('pengaturan')" data-nav="pengaturan" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-slate-500 font-medium">
+            <button onclick="switchTab('pengaturan')" data-nav="pengaturan"
+                class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1 text-slate-500 font-medium">
                 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
                 <span class="text-[11px]">Pengaturan</span>
             </button>
@@ -602,62 +718,79 @@
     <!-- ============================================================ -->
     <!-- MODAL PRATINJAU STRUK THERMAL 80MM & AKSI CETAK / UNDUH PNG  -->
     <!-- ============================================================ -->
-    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5 overflow-hidden">
-        <div id="receipt-modal-card" style="max-height: 92vh; max-height: 92dvh;" class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-            
+    <div id="receipt-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5 overflow-hidden">
+        <div id="receipt-modal-card" style="max-height: 92vh; max-height: 92dvh;"
+            class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+
             <!-- Modal Header (Disembunyikan saat Print) -->
-            <div class="no-print shrink-0 px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div
+                class="no-print shrink-0 px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                     <h3 class="font-bold text-slate-900 text-sm">Pratinjau Struk Thermal 80mm</h3>
                     <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                        <span id="ble-status-badge" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                        <span id="ble-status-badge"
+                            class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
                             <span id="ble-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
                             <span id="ble-status-text">Bluetooth: Belum Terhubung</span>
                         </span>
-                        <button type="button" id="btn-ble-disconnect" onclick="disconnectBluetoothPrinter()" class="hidden text-[10px] font-semibold text-rose-600 hover:text-rose-700 underline">
+                        <button type="button" id="btn-ble-disconnect" onclick="disconnectBluetoothPrinter()"
+                            class="hidden text-[10px] font-semibold text-rose-600 hover:text-rose-700 underline">
                             Putuskan / Ganti
                         </button>
                     </div>
                 </div>
-                <button type="button" onclick="closeReceiptModal()" class="w-8 h-8 shrink-0 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center font-bold">
+                <button type="button" onclick="closeReceiptModal()"
+                    class="w-8 h-8 shrink-0 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center font-bold">
                     ✕
                 </button>
             </div>
 
             <!-- Area Scroll Pratinjau Kertas Struk -->
-            <div id="receipt-scroll-area" class="p-3 sm:p-6 bg-slate-200/80 overflow-y-auto overflow-x-auto flex-1 min-h-0">
+            <div id="receipt-scroll-area"
+                class="p-3 sm:p-6 bg-slate-200/80 overflow-y-auto overflow-x-auto flex-1 min-h-0">
                 <div class="receipt-edge-top"></div>
-                
+
                 <!-- AREA YANG DICETAK / CAPTURE -->
                 <div id="printable-receipt" class="receipt-paper">
                     <!-- Konten Struk Dirender Secara Dinamis di Sini -->
                 </div>
-                
+
                 <div class="receipt-edge-bottom"></div>
             </div>
 
             <!-- Modal Footer Action Buttons (Disembunyikan saat Print) -->
-            <div class="no-print shrink-0 p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-white border-t border-slate-200 space-y-2 relative z-10">
-                <button type="button" id="btn-ble-print" onclick="printViaWebBluetooth()" class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
+            <div
+                class="no-print shrink-0 p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-white border-t border-slate-200 space-y-2 relative z-10">
+                <button type="button" id="btn-ble-print" onclick="printViaWebBluetooth()"
+                    class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                        </path>
                     </svg>
                     <span id="btn-ble-print-label">Cetak via Bluetooth (ESC/POS)</span>
                 </button>
-                <button type="button" id="btn-rawbt-print" onclick="testPrintViaRawBT()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
+                <button type="button" id="btn-rawbt-print" onclick="testPrintViaRawBT()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                        </path>
                     </svg>
                     <span>Uji Cetak via RawBT (ESC/POS)</span>
                 </button>
                 <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="downloadReceiptAsPNG()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                    <button type="button" onclick="downloadReceiptAsPNG()"
+                        class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                         </svg>
                         Unduh Gambar (.PNG)
                     </button>
-                    <button type="button" onclick="closeReceiptModal()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all">
+                    <button type="button" onclick="closeReceiptModal()"
+                        class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all">
                         Tutup Pratinjau
                     </button>
                 </div>
@@ -1179,9 +1312,9 @@
                                 ${formatTwoDigits(item.qty)} ${escapeHtml(item.unit)} × Rp ${formatCommaNumber(item.unitPrice)}${item.isi > 1 ? ` (×${item.isi} pcs)` : ''}
                             </p>
                             ${item.discountAmount > 0
-                                ? `<p class="text-[11px] text-rose-600 font-mono">Diskon ${item.discountPercent}%: -Rp ${formatCommaNumber(item.discountAmount)}</p>`
-                                : ''
-                            }
+                        ? `<p class="text-[11px] text-rose-600 font-mono">Diskon ${item.discountPercent}%: -Rp ${formatCommaNumber(item.discountAmount)}</p>`
+                        : ''
+                    }
                         </div>
                         <div class="flex flex-col items-end gap-1.5 shrink-0">
                             <span class="font-mono font-bold text-xs sm:text-sm text-brand-700">Rp ${formatCommaNumber(item.netto)}</span>
@@ -1415,7 +1548,7 @@
             return wrapped.map((line, idx) => (idx === 0 ? prefix : indent) + line);
         }
 
-        // Generator byte ESC/POS menggunakan ReceiptPrinterEncoder (80mm / Font B / 64 kolom)
+        // Generator byte ESC/POS menggunakan ReceiptPrinterEncoder (80mm / Font B / 48 kolom)
         function encodeReceiptEscPos(nota, printedAt) {
             const printTime = printedAt || getCurrentPrintTimestamp();
             const EncoderClass = window.ReceiptPrinterEncoder || (window.PointOfSale && window.PointOfSale.ReceiptPrinterEncoder);
@@ -1424,16 +1557,16 @@
                 throw new Error('Library ReceiptPrinterEncoder belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
             }
 
-            // Kertas thermal 80mm (576 dots) dengan Font B (9x17) = 64 karakter per baris
-            const RECEIPT_COLS = 64;
-            const NAME_W = 32;
+            // ReceiptPrinterEncoder hanya menerima lebar kolom tertentu; 48 cocok untuk struk 80mm.
+            const RECEIPT_COLS = 48;
+            const NAME_W = 16;
             const PRICE_W = 14;
             const NETTO_W = 18;
-            const QTY_W = 6;
-            const GAP_W = 5;
-            const UNIT_W = 9;
-            const BRUTO_W = 26;
-            const DISC_W = 18;
+            const QTY_W = 4;
+            const GAP_W = 2;
+            const UNIT_W = 6;
+            const BRUTO_W = 20;
+            const DISC_W = 16;
             const TOTAL_INDENT = ' '.repeat(20);
             const divider = '-'.repeat(RECEIPT_COLS);
 
@@ -2238,4 +2371,5 @@
         });
     </script>
 </body>
+
 </html>
