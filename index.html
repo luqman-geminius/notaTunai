@@ -1524,18 +1524,18 @@
             const modal = document.getElementById('receipt-modal');
             if (modal) modal.classList.add('hidden');
         }
-        // Pastikan perintah ESC M 1 (Font B = [0x1B, 0x4D, 0x01]) selalu terkirim
-        function ensureFontBBytes(bytes) {
+        // Pastikan perintah ESC M 0 (Font A = [0x1B, 0x4D, 0x00]) selalu terkirim
+        function ensureFontABytes(bytes) {
             const arr = Array.from(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
-            const hasFontB = arr.some((_, i) =>
-                arr[i] === 0x1B && arr[i + 1] === 0x4D && arr[i + 2] === 0x01
+            const hasFontA = arr.some((_, i) =>
+                arr[i] === 0x1B && arr[i + 1] === 0x4D && arr[i + 2] === 0x00
             );
-            if (hasFontB) {
+            if (hasFontA) {
                 return new Uint8Array(arr);
             }
             const initIndex = arr.findIndex((_, i) => arr[i] === 0x1B && arr[i + 1] === 0x40);
             const insertAt = initIndex !== -1 ? initIndex + 2 : 0;
-            arr.splice(insertAt, 0, 0x1B, 0x4D, 0x01);
+            arr.splice(insertAt, 0, 0x1B, 0x4D, 0x00);
             return new Uint8Array(arr);
         }
 
@@ -1548,7 +1548,7 @@
             return wrapped.map((line, idx) => (idx === 0 ? prefix : indent) + line);
         }
 
-        // Generator byte ESC/POS menggunakan ReceiptPrinterEncoder (80mm / Font B / 48 kolom)
+        // Generator byte ESC/POS menggunakan ReceiptPrinterEncoder (80mm / Font A / 48 kolom)
         function encodeReceiptEscPos(nota, printedAt) {
             const printTime = printedAt || getCurrentPrintTimestamp();
             const EncoderClass = window.ReceiptPrinterEncoder || (window.PointOfSale && window.PointOfSale.ReceiptPrinterEncoder);
@@ -1577,7 +1577,7 @@
                 encoder = new EncoderClass({ language: 'esc-pos', width: RECEIPT_COLS });
             }
 
-            // Gunakan perintah hardware ESC a untuk perataan yang presisi di Font B
+            // Gunakan perintah hardware ESC a untuk perataan yang presisi
             const setHardwareAlign = (mode) => {
                 if (typeof encoder.raw === 'function') {
                     const alignByte = mode === 'center' ? 0x01 : mode === 'right' ? 0x02 : 0x00;
@@ -1589,14 +1589,14 @@
 
             encoder.initialize();
 
-            // Aktifkan Font B (ESC M 1 / byte [0x1B, 0x4D, 0x01])
+            // Aktifkan Font A (ESC M 0 / byte [0x1B, 0x4D, 0x00])
             if (typeof encoder.raw === 'function') {
-                encoder.raw([0x1B, 0x4D, 0x01]);
+                encoder.raw([0x1B, 0x4D, 0x00]);
             } else if (typeof encoder.font === 'function') {
                 try {
-                    encoder.font('B');
+                    encoder.font('A');
                 } catch (_) {
-                    encoder.font('b');
+                    encoder.font('a');
                 }
             }
 
@@ -1702,7 +1702,7 @@
                 .newline()
                 .newline();
 
-            return ensureFontBBytes(encoder.encode());
+            return ensureFontABytes(encoder.encode());
         }
 
         // ==========================================
